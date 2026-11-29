@@ -12,7 +12,6 @@ const product = [
   { to: '/platform/chat',       label: 'Chat' },
   { to: '/platform/agents',     label: 'Agents' },
   { to: '/platform/governance', label: 'Governance' },
-  { to: '/deployment',          label: 'Deployment' },
   { to: '/pricing',             label: 'Pricing' },
 ]
 
