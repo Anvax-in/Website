@@ -17,7 +17,7 @@ export default function CtaSection({
   title = 'Bring your regulator into the room.',
   body = 'We will run the demo on your corpus, in your tenancy, with the audit trail switched on. Forty-five minutes.',
   primary = { label: 'Book a demo', href: '/contact' },
-  secondary = { label: 'Request the security pack', href: '/trust' },
+  secondary = { label: 'Request the security pack', href: '/security' },
 }: CtaSectionProps) {
   return (
     <section className={styles.section} id="demo">
