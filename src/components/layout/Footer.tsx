@@ -12,6 +12,7 @@ const product = [
   { to: '/platform/chat',       label: 'Chat' },
   { to: '/platform/agents',     label: 'Agents' },
   { to: '/platform/governance', label: 'Governance' },
+  { to: '/integrations',        label: 'Integrations' },
   { to: '/pricing',             label: 'Pricing' },
 ]
 
@@ -29,7 +30,7 @@ const compare = compareContent.map(c => ({ to: `/compare/${c.slug}`, label: `vs.
 
 const company = [
   { to: '/company',         label: 'About' },
-  { to: '/trust',           label: 'Security' },
+  { to: '/security',        label: 'Security' },
   { to: '/blog',            label: 'Blog' },
   { to: '/company#careers', label: 'Careers' },
   { to: '/contact',         label: 'Contact' },

@@ -224,7 +224,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           <p>{c.ctaBody}</p>
           <div className={styles.ctas}>
             <Button href="/contact" arrow variant="primary">Book a demo</Button>
-            <Button href="/deployment" variant="secondaryDark">See deployment options</Button>
+            <Button href="/security" variant="secondaryDark">See deployment options</Button>
           </div>
         </div>
       </section>

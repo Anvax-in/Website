@@ -89,10 +89,11 @@ const industriesMenu = [
 ]
 
 const links = [
-  { to: '/company',    label: 'Why Anvax' },
-  { to: '/trust',      label: 'Security' },
-  { to: '/pricing',    label: 'Pricing' },
-  { to: '/blog',       label: 'Blog' },
+  { to: '/integrations', label: 'Integrations' },
+  { to: '/security',     label: 'Security' },
+  { to: '/pricing',      label: 'Pricing' },
+  { to: '/blog',         label: 'Blog' },
+  { to: '/company',      label: 'Company' },
 ]
 
 export default function Nav() {

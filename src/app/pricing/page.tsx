@@ -32,7 +32,7 @@ export default function PricingPage() {
         title="Get a quote for your whole organisation."
         body="Tell us your headcount and where you want Anvax to run. We will come back with one annual figure and the infrastructure it needs."
         primary={{ label: 'Talk to us', href: '/contact' }}
-        secondary={{ label: 'See deployment options', href: '/deployment' }}
+        secondary={{ label: 'See deployment options', href: '/security' }}
       />
     </>
   )

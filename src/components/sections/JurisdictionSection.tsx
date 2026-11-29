@@ -14,7 +14,7 @@ export default function JurisdictionSection() {
               Control mappings ship with the product, documented per framework.
               Your reviewer gets a mapping table, not a marketing claim.
             </p>
-            <a href="/trust" className={styles.cta}>
+            <a href="/security" className={styles.cta}>
               Request the security pack <span className={styles.arrow}>→</span>
             </a>
           </div>

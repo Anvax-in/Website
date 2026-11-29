@@ -197,7 +197,7 @@ export default function IndustriesClient() {
           </div>
           <div className={styles.ctaActions}>
             <a href="/contact" className={styles.ctaWhite}>Book a demo →</a>
-            <a href="/deployment" className={styles.ctaOutline}>See deployment options</a>
+            <a href="/security" className={styles.ctaOutline}>See deployment options</a>
           </div>
         </div>
       </section>

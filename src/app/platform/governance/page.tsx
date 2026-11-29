@@ -75,7 +75,7 @@ export default function GovernancePage() {
               </p>
               <div className={styles.heroActions}>
                 <a href="/contact" className={styles.btnPrimary}>Book a walkthrough →</a>
-                <a href="/trust" className={styles.btnGhost}>Read the security page</a>
+                <a href="/security" className={styles.btnGhost}>Read the security page</a>
               </div>
             </div>
 
@@ -184,7 +184,7 @@ export default function GovernancePage() {
           </div>
           <div className={styles.ctaActions}>
             <a href="/contact" className={styles.ctaWhite}>Book a walkthrough →</a>
-            <a href="/trust" className={styles.ctaOutline}>Security page</a>
+            <a href="/security" className={styles.ctaOutline}>Security page</a>
           </div>
         </div>
       </section>

@@ -143,7 +143,7 @@ export default function PrivacyPage() {
 
             <div id="security" className={styles.section}>
               <h2 className={styles.sectionH2}>Security</h2>
-              <p className={styles.p}>We apply technical and organisational measures proportionate to the risk, including TLS 1.3 in transit, encryption at rest, access controls, audit logging, and regular security reviews. Full details are on the <Link href="/trust">Security &amp; Architecture</Link> page.</p>
+              <p className={styles.p}>We apply technical and organisational measures proportionate to the risk, including TLS 1.3 in transit, encryption at rest, access controls, audit logging, and regular security reviews. Full details are on the <Link href="/security">Security &amp; Architecture</Link> page.</p>
               <p className={styles.p}>In the event of a personal data breach, we will notify affected parties and relevant authorities within the timeframes required by applicable law.</p>
             </div>
 
