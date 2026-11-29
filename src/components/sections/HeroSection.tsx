@@ -85,14 +85,14 @@ export default function HeroSection() {
           {/* ── Copy block ── */}
           <div className={styles.copy}>
             <h1 className={styles.h1}>
-              Enterprise AI.<br /><span className={styles.h1Line}>Under your control.</span>
+              The context layer for business AI.
             </h1>
             <p className={styles.lede}>
-              Bring your company&apos;s knowledge, systems, and workflows into one AI workspace - with control over your data, models, access, and actions.
+              Your teams use Copilot, ChatGPT and Claude. None of them know your business. Anvax connects your systems and gives every AI tool the right answer with sources, under your rules, inside your cloud.
             </p>
             <div className={styles.ctaRow}>
               <a href="/contact" className={styles.btnPrimary}>
-                Book a demo <span className={styles.arrow}>→</span>
+                Book a 20-minute walkthrough <span className={styles.arrow}>→</span>
               </a>
               <a href="/platform" className={styles.btnGhost}>
                 Take the product tour
