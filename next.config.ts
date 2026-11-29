@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
         destination: 'https://status.anvax.in',
         permanent: false,
       },
+      // /deployment and /trust merged into /security
+      { source: '/deployment', destination: '/security', permanent: true },
+      { source: '/trust', destination: '/security', permanent: true },
     ]
   },
 }

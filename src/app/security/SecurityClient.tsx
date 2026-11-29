@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import ComplianceBadgeWall from '@/components/ui/ComplianceBadgeWall'
 import IndustryFaq from '@/components/industries/IndustryFaq'
-import styles from './Trust.module.css'
+import styles from './Security.module.css'
 
 const glanceStats = [
   { num: '8',         label: 'Defence-in-depth layers from transport to audit chain' },
@@ -67,6 +67,77 @@ const questions = [
     q: '"Show me a control, not a slide."',
     a: 'Pick one. Retrieval scoping, audit immutability, key custody, and connector write-gating each map to a named control in the framework tabs below, with the implementing component and how to test it. We would rather you test it than trust it.',
   },
+]
+
+const tiers = [
+  {
+    kicker: 'Fastest to deploy',
+    title: 'Shared cloud',
+    body: 'Fully managed by Anvax in your preferred region. Get the complete Anvax platform without managing infrastructure, while your data and workloads remain isolated within your environment. Ideal for teams that want enterprise security with the simplicity of SaaS.',
+    features: [
+      'Fully managed by Anvax',
+      'Any preferred region',
+      'Data isolated in your environment',
+      'Full enterprise connector stack',
+      '99.9% SLA',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z" />
+      </svg>
+    ),
+  },
+  {
+    kicker: 'Your cloud. Your control.',
+    title: 'Sovereign / private cloud',
+    body: 'Deploy Anvax directly into your AWS, Azure, or GCP environment, or through an approved sovereign cloud provider. You retain control of the infrastructure, data plane, network policies, and region while Anvax delivers the same product experience. Built for organisations with strict data-residency and regulatory requirements.',
+    features: [
+      'Your AWS, Azure, or GCP account',
+      'Approved sovereign cloud providers',
+      'Full infrastructure and data plane control',
+      'Any region, data-residency compliant',
+      'Custom SLA negotiated',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 22V12h6v10" />
+      </svg>
+    ),
+  },
+  {
+    kicker: 'Runs entirely inside your facility',
+    title: 'On-prem / air-gapped',
+    body: 'Deploy the complete Anvax platform on infrastructure you control, with no dependency on Anvax-hosted services. Supports isolated networks and fully air-gapped environments where data cannot leave the facility. Designed for government, defence, critical infrastructure, and highly regulated environments.',
+    features: [
+      'Customer data centre',
+      'No outbound network required',
+      'Offline model serving',
+      'Annual update cadence',
+      'Dedicated support engineer',
+    ],
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zM7 11V7a5 5 0 0 1 10 0v4" />
+      </svg>
+    ),
+  },
+]
+
+const productNodes = [
+  { name: 'Search', sub: 'Hybrid retrieval' },
+  { name: 'Chat', sub: 'Multi-turn RAG' },
+  { name: 'Agents', sub: 'Policy-checked actions' },
+  { name: 'Connectors', sub: '180+ enterprise sources' },
+  { name: 'Audit trail', sub: 'Immutable log' },
+  { name: 'RLS engine', sub: 'Per-tenant' },
+  { name: 'PII guard', sub: 'Auto-redact' },
+  { name: 'Governance', sub: 'Prompt policy' },
+]
+
+const tierCells = [
+  { name: 'Shared cloud', note: 'Fully managed by Anvax' },
+  { name: 'Sovereign / private cloud', note: 'Your account or in-country partner' },
+  { name: 'On-prem / air-gapped', note: 'Customer data centre' },
 ]
 
 const pipelineSteps = [
@@ -155,13 +226,21 @@ function CheckIcon({ color = 'var(--sage-600)' }: { color?: string }) {
   )
 }
 
-export default function TrustClient() {
+function Check() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--sage-600)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, marginTop: 2 }} aria-hidden="true">
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+  )
+}
+
+export default function SecurityClient() {
   const [activeIdx, setActiveIdx] = useState(0)
   const activeStep = pipelineSteps[activeIdx]
 
   return (
     <>
-      {/* ── Hero ── */}
+      {/* ── Hero (Trust's) ── */}
       <section className={styles.hero}>
         <div className={styles.heroLattice} aria-hidden="true" />
         <div className={styles.heroInner}>
@@ -257,7 +336,97 @@ export default function TrustClient() {
         </div>
       </section>
 
-      {/* ── Architecture pipeline ── */}
+      {/* ── Tier cards (Deployment's three deployment tiers) ── */}
+      <section className={styles.tiers} id="tiers">
+        <div className={styles.tiersInner}>
+          <div className={styles.sectionHead}>
+            <div className={styles.sectionEyebrow}>Tiers</div>
+            <h2 className={styles.h2}>Three tiers. One codebase.</h2>
+            <p className={styles.sectionLede}>
+              Pick the tier that matches your data control requirements. You can migrate
+              up without re-implementation. The product is identical.
+            </p>
+          </div>
+
+          <div className={styles.tierGrid}>
+            {tiers.map(({ kicker, title, body, features, icon }) => (
+              <div key={title} className={styles.tierCard}>
+                <div className={styles.tierIcon}>{icon}</div>
+                <div className={styles.tierKicker}>{kicker}</div>
+                <h3 className={styles.h3}>{title}</h3>
+                <p className={styles.tierBody}>{body}</p>
+                <ul className={styles.tierFeatures}>
+                  {features.map((f) => (
+                    <li key={f} className={styles.tierFeature}>
+                      <Check />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Same-product diagram (Deployment's) ── */}
+      <section className={styles.diagram} id="diagram">
+        <div className={styles.diagramInner}>
+          <div className={styles.sectionHead}>
+            <div className={styles.sectionEyebrow}>Same product</div>
+            <h2 className={styles.h2}>Every tier runs the full product stack.</h2>
+            <p className={styles.sectionLede}>
+              Your infrastructure choice determines where Anvax runs. It does not
+              determine what you get.
+            </p>
+          </div>
+
+          <div className={styles.diagramCard}>
+            <div className={styles.diagramTop}>
+              <div className={styles.diagramTopLabel}>
+                Product layer, identical across all tiers
+              </div>
+              <div className={styles.diagramNodes}>
+                {productNodes.map(({ name, sub }) => (
+                  <div key={name} className={styles.diagramNode}>
+                    <span className={styles.diagramNodeName}>{name}</span>
+                    <span className={styles.diagramNodeSub}>{sub}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className={styles.diagramBottom}>
+              <div className={styles.diagramBottomLabel}>
+                Infrastructure tier, your choice
+              </div>
+              <div className={styles.diagramTiers}>
+                {tierCells.map(({ name, note }) => (
+                  <div key={name} className={styles.diagramTierCell}>
+                    <div className={styles.diagramTierName}>{name}</div>
+                    <div className={styles.diagramTierNote}>{note}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Data residency (condensed) ── */}
+      <section className={styles.residency} id="residency">
+        <div className={styles.residencyInner}>
+          <div className={styles.sectionEyebrow}>Data residency</div>
+          <h2 className={styles.residencyH2}>
+            All data, embeddings, and inference stay in your region.
+          </h2>
+          <p className={styles.residencyBody}>
+            In-region by default across the US, UK/EU, Gulf, Singapore, and India, with
+            ISO 27001 and SOC 2 Type II in progress globally.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Architecture pipeline (Trust's) ── */}
       <section className={styles.defence} id="defence">
         <div className={styles.defenceInner}>
           <div className={styles.sectionHead}>
@@ -384,7 +553,7 @@ export default function TrustClient() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
+      {/* ── CTA (Trust's — Deployment's duplicate CTA band dropped) ── */}
       <section className={styles.cta}>
         <div className={styles.ctaInner}>
           <h2 className={styles.ctaH2}>Ready for your security team to review us?</h2>

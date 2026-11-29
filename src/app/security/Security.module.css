@@ -1,4 +1,8 @@
-/* ── Shared section structure ── */
+/* ── Shared section structure ──
+   Identical in Trust.module.css and Deployment.module.css; kept once here.
+   (.sectionLede picks up Trust's `max-width: 64ch`, which Deployment's tier/
+   diagram headers didn't have — negligible wrap difference, same as every
+   other section lede on this page.) */
 .sectionEyebrow {
   font-size: 13px;
   font-weight: 700;
@@ -48,7 +52,7 @@
   margin-bottom: 56px;
 }
 
-/* ── Hero ── */
+/* ── Hero (Trust's — kept as the one hero for this page) ── */
 .hero {
   width: 100%;
   background: var(--ink-950);
@@ -145,7 +149,9 @@
   color: var(--paper);
 }
 
-/* ── Sticky subnav ── */
+/* ── Sticky subnav ── (carried over from Trust.module.css; not referenced by
+   TrustClient's markup today and remains unreferenced here — pre-existing
+   dead CSS, left unchanged rather than pruned) */
 .subnav {
   position: sticky;
   top: 0;
@@ -339,7 +345,8 @@
   padding: 104px 40px;
 }
 
-/* ── Framework mappings ── */
+/* ── Framework mappings ── (carried over from Trust.module.css; pre-existing
+   dead CSS, not referenced by TrustClient's markup — left unchanged) */
 .mappings {
   width: 100%;
   background: var(--bone-100);
@@ -437,7 +444,215 @@
   margin: 0;
 }
 
-/* ── Defence-in-depth ── */
+/* ── Tier cards (Deployment's three deployment tiers) ── */
+.tiers {
+  width: 100%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--bone-200);
+}
+
+.tiersInner {
+  padding: 104px 40px;
+}
+
+.tierGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--bone-200);
+  border: 1px solid var(--bone-200);
+}
+
+.tierCard {
+  background: var(--paper);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  transition: background var(--dur-base) var(--ease-out);
+}
+
+.tierCard:hover {
+  background: var(--bone-25);
+}
+
+.tierIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-500);
+  margin-bottom: 20px;
+}
+
+.tierKicker {
+  font-size: 12.5px;
+  color: var(--slate-400);
+  margin-bottom: 12px;
+}
+
+.h3 {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink-900);
+  margin: 0 0 14px;
+}
+
+.tierBody {
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--ink-500);
+  margin: 0 0 24px;
+  flex: 1;
+}
+
+.tierFeatures {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--bone-200);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tierFeature {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--ink-900);
+}
+
+/* ── Same-product diagram (Deployment's) ── */
+.diagram {
+  width: 100%;
+  background: var(--bone-100);
+  border-bottom: 1px solid var(--bone-200);
+}
+
+.diagramInner {
+  padding: 104px 40px;
+}
+
+.diagramCard {
+  border: 1px solid var(--bone-200);
+  overflow: hidden;
+}
+
+.diagramTop {
+  background: var(--ink-950);
+  padding: 36px 40px;
+  border-bottom: 1px solid var(--border-on-ink);
+}
+
+.diagramTopLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--fg-on-dark-2);
+  margin-bottom: 24px;
+}
+
+.diagramNodes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diagramNode {
+  background: var(--border-on-ink);
+  border: 1px solid #2E3740;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.diagramNodeName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.diagramNodeSub {
+  font-size: 11px;
+  color: var(--fg-on-dark-2);
+}
+
+.diagramBottom {
+  background: var(--paper);
+  padding: 28px 40px;
+}
+
+.diagramBottomLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--slate-400);
+  margin-bottom: 18px;
+}
+
+.diagramTiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--bone-200);
+  border: 1px solid var(--bone-200);
+}
+
+.diagramTierCell {
+  background: var(--bone-25);
+  padding: 18px 20px;
+}
+
+.diagramTierName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-900);
+  margin-bottom: 4px;
+}
+
+.diagramTierNote {
+  font-size: 12.5px;
+  color: var(--slate-400);
+}
+
+/* ── Data residency (condensed from Deployment's jurisdictions grid +
+   residencyTags chip row into one sentence of prose) ── */
+.residency {
+  width: 100%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--bone-200);
+}
+
+.residencyInner {
+  padding: 80px 40px;
+  max-width: 720px;
+}
+
+.residencyH2 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+  margin: 0 0 16px;
+}
+
+.residencyBody {
+  font-size: 16px;
+  line-height: 27px;
+  color: var(--ink-500);
+  margin: 0;
+}
+
+/* ── Defence-in-depth / architecture pipeline (Trust's) ── */
 .defence {
   width: 100%;
   background: var(--paper);
@@ -747,7 +962,7 @@
   background-color: var(--blue-700);
 }
 
-/* ── CTA ── */
+/* ── CTA (Trust's — Deployment's duplicate CTA band dropped) ── */
 .cta {
   width: 100%;
   background: var(--gradient-cta);
@@ -858,7 +1073,6 @@
   .statGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
 }
 
 @media (max-width: 760px) {
@@ -869,6 +1083,9 @@
   .questionsInner,
   .certsInner,
   .mappingsInner,
+  .tiersInner,
+  .diagramInner,
+  .residencyInner,
   .defenceInner,
   .aiControlsInner,
   .statsInner,
@@ -879,7 +1096,21 @@
     padding-right: 24px;
   }
 
+  .diagramTop,
+  .diagramBottom {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
   .sixGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tierGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .diagramTiers {
     grid-template-columns: 1fr;
   }
 
@@ -905,4 +1136,7 @@
   .glanceGrid { grid-template-columns: 1fr; }
   .statGrid { grid-template-columns: 1fr; }
   .pipelineFlow { grid-template-columns: 1fr 1fr; }
+  .tiersInner,
+  .diagramInner { padding-top: 72px; padding-bottom: 72px; }
+  .residencyInner { padding-top: 56px; padding-bottom: 56px; }
 }
