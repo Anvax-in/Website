@@ -6,3 +6,4 @@ dist
 *.local
 tsconfig.tsbuildinfo
 /port
+.worktrees
