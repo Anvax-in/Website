@@ -13,18 +13,18 @@ import CtaSection from '@/components/sections/CtaSection'
 const ogImageUrl = `https://www.anvax.in/api/og?title=${encodeURIComponent('Governed AI Workspace')}`
 
 export const metadata: Metadata = {
-  title: 'Anvax | Governed AI Workspace',
-  description: "The AI workspace for enterprises that cannot put data into ChatGPT or Copilot. Model-agnostic, with a full audit record.",
+  title: 'Anvax: the context layer for business AI',
+  description: "Anvax connects your company's systems and gives every AI tool, ours or yours, the right answer with sources, under your rules, inside your cloud.",
   openGraph: {
-    title: 'Anvax | Governed AI Workspace',
-    description: "The AI workspace for enterprises that cannot put data into ChatGPT or Copilot. Model-agnostic, with a full audit record.",
+    title: 'Anvax: the context layer for business AI',
+    description: "Anvax connects your company's systems and gives every AI tool, ours or yours, the right answer with sources, under your rules, inside your cloud.",
     url: 'https://www.anvax.in',
     images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Anvax' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Anvax | Governed AI Workspace',
-    description: "The AI workspace for enterprises that cannot put their data into ChatGPT, Glean, or Copilot. Audited and inside your perimeter.",
+    title: 'Anvax: the context layer for business AI',
+    description: "Anvax connects your company's systems and gives every AI tool, ours or yours, the right answer with sources, under your rules, inside your cloud.",
     images: [ogImageUrl],
   },
   alternates: { canonical: 'https://www.anvax.in', languages: { 'x-default': 'https://www.anvax.in', en: 'https://www.anvax.in' } },

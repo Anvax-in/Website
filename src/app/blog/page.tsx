@@ -5,17 +5,17 @@ import Pagination from '@/components/blog/Pagination'
 import styles from '@/pages/Blog.module.css'
 
 export const metadata: Metadata = {
-  title: 'AI Governance & Compliance Insights | Anvax',
-  description: 'Analysis of AI governance frameworks, regulatory requirements, and compliance strategy for risk and compliance teams at regulated enterprises.',
+  title: 'Anvax blog: context, AI and the enterprise',
+  description: 'Notes on making AI useful and safe inside real companies.',
   openGraph: {
-    title: 'AI Governance & Compliance Insights | Anvax',
-    description: 'Analysis of AI governance frameworks, regulatory requirements, and compliance strategy for risk and compliance teams at regulated enterprises.',
+    title: 'Anvax blog: context, AI and the enterprise',
+    description: 'Notes on making AI useful and safe inside real companies.',
     url: 'https://www.anvax.in/blog',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'AI Governance & Compliance Insights | Anvax',
-    description: 'Analysis of AI governance, regulatory frameworks, and compliance strategy for regulated enterprises.',
+    title: 'Anvax blog: context, AI and the enterprise',
+    description: 'Notes on making AI useful and safe inside real companies.',
   },
   alternates: { canonical: 'https://www.anvax.in/blog', languages: { 'x-default': 'https://www.anvax.in/blog', en: 'https://www.anvax.in/blog' } },
 }
