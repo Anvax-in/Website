@@ -48,7 +48,7 @@ export default function IntegrationsClient() {
           <SectionHead
             eyebrow="Connected systems"
             title="Connected business systems"
-            lede="60 of the 180+ systems Anvax connects to, shown here. Enterprise connectors, cloud storage, messaging, code platforms, and regional packs ship pre-connected, with source permissions intact."
+            lede="60 of the 80+ systems Anvax connects to, shown here. Enterprise connectors, cloud storage, messaging, code platforms, and regional packs ship pre-connected, with source permissions intact."
           />
           <div className={styles.logoGrid}>
             {logoTiles.map((tile) => (

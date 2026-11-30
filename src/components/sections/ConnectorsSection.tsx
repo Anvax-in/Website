@@ -30,7 +30,7 @@ export default function ConnectorsSection() {
             </p>
           </div>
           <a href="/platform#connectors" className={styles.browseLink}>
-            Browse all 180 connectors
+            Browse all 80 connectors
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
@@ -53,7 +53,7 @@ export default function ConnectorsSection() {
           {more.map(name => (
             <span key={name} className={styles.chip}>{name}</span>
           ))}
-          <span className={styles.chipMore}>+ 158 more</span>
+          <span className={styles.chipMore}>+ 58 more</span>
         </div>
       </div>
     </section>

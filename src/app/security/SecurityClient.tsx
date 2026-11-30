@@ -127,7 +127,7 @@ const productNodes = [
   { name: 'Search', sub: 'Hybrid retrieval' },
   { name: 'Chat', sub: 'Multi-turn RAG' },
   { name: 'Agents', sub: 'Policy-checked actions' },
-  { name: 'Connectors', sub: '180+ enterprise sources' },
+  { name: 'Connectors', sub: '80+ enterprise sources' },
   { name: 'Audit trail', sub: 'Immutable log' },
   { name: 'RLS engine', sub: 'Per-tenant' },
   { name: 'PII guard', sub: 'Auto-redact' },
