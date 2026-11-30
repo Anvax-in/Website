@@ -38,12 +38,14 @@
   margin-top: 20px;
 }
 
-.grid {
+/* ── Deployment tiers ── */
+.tiers {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1px;
   background: var(--bone-200);
   border: 1px solid var(--bone-200);
+  margin-bottom: 56px;
 }
 
 .card {
@@ -92,6 +94,35 @@
   margin: 0;
 }
 
+/* ── Guardrail bullets ── */
+.bullets {
+  list-style: none;
+  margin: 0 0 56px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--ink-900);
+}
+
+.bullets li svg {
+  flex: none;
+  margin-top: 3px;
+}
+
+/* ── Certification badges ── */
+.badges {
+  max-width: 920px;
+}
+
 @media (max-width: 760px) {
   .inner {
     padding: 72px 24px;
@@ -99,7 +130,11 @@
 }
 
 @media (max-width: 600px) {
-  .grid {
+  .tiers {
+    grid-template-columns: 1fr;
+  }
+
+  .bullets {
     grid-template-columns: 1fr;
   }
 }

@@ -9,9 +9,9 @@ const frameworks = [
   { logo: '/assets/compliance/gdpr.svg',      name: 'GDPR',          alt: 'GDPR',                  jurisdiction: 'European Union', status: 'Mapped' },
 ] as const
 
-export default function ComplianceBadgeWall() {
+export default function ComplianceBadgeWall({ oneLine = false }: { oneLine?: boolean } = {}) {
   return (
-    <div className={styles.badgeGrid}>
+    <div className={`${styles.badgeGrid} ${oneLine ? styles.oneLine : ''}`}>
       {frameworks.map(({ logo, name, alt, jurisdiction, status }) => (
         <div key={logo} className={styles.badge} title={`${jurisdiction} — ${status}`}>
           <span className={styles.logoWrap}>

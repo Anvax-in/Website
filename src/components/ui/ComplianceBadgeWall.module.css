@@ -4,6 +4,10 @@
   gap: 28px 20px;
 }
 
+.oneLine {
+  grid-template-columns: repeat(5, 1fr);
+}
+
 .badge {
   display: flex;
   flex-direction: column;

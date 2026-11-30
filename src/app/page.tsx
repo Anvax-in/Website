@@ -5,9 +5,7 @@ import StatsSection from '@/components/sections/StatsSection'
 import ProblemSection from '@/components/sections/ProblemSection'
 import ProductSection from '@/components/sections/ProductSection'
 import ConnectorsSection from '@/components/sections/ConnectorsSection'
-import DeploymentSection from '@/components/sections/DeploymentSection'
-import JurisdictionSection from '@/components/sections/JurisdictionSection'
-import PillarsSection from '@/components/sections/PillarsSection'
+import CloudRulesSection from '@/components/sections/CloudRulesSection'
 import FAQSection from '@/components/sections/FAQSection'
 import CtaSection from '@/components/sections/CtaSection'
 
@@ -40,9 +38,7 @@ export default function Home() {
       <ProblemSection />
       <ProductSection />
       <ConnectorsSection />
-      <DeploymentSection />
-      <JurisdictionSection />
-      <PillarsSection />
+      <CloudRulesSection />
       <FAQSection />
       <CtaSection />
     </>
