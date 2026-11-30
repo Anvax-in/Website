@@ -2,20 +2,16 @@ import styles from './ProblemSection.module.css'
 
 const problems = [
   {
-    title: 'No scoped access',
-    body: 'Employees get all-or-nothing access to internal systems. IT has no way to assign the right tools to the right people.',
+    title: 'Knowledge in silos',
+    body: "Spread across dozens of systems, with no single place that knows what's true.",
   },
   {
-    title: 'Shadow AI',
-    body: 'When employees connect AI tools on their own, IT has no way to track, manage, or revoke connections.',
+    title: 'AI without context',
+    body: 'Every tool answers from its own training, so you get generic or wrong answers about your business.',
   },
   {
-    title: 'No audit trail or logs',
-    body: 'When an employee uses AI to take action in a system, there is no record of what happened or what data was shared.',
-  },
-  {
-    title: 'No data guardrails',
-    body: 'AI tool calls pass through third-party systems with no policy enforcement on what data is included.',
+    title: 'No record',
+    body: 'No trail of what any AI tool saw, said, or did with your data.',
   },
 ]
 
@@ -26,11 +22,11 @@ export default function ProblemSection() {
         <div className={styles.head}>
           <div className={styles.eyebrow}>The problem</div>
           <h2 className={styles.title}>
-            Your people already use AI. You just can&apos;t see any of it.
+            Your knowledge is in silos. Your AI has no context.
           </h2>
           <p className={styles.lede}>
-            The tools that make employees faster are the ones your policy cannot
-            approve. So the work moves off-platform, and the risk moves with it.
+            Your people use several AI tools, and each one sees a different slice of
+            the business, or none of it.
           </p>
         </div>
         <div className={styles.cards}>
