@@ -31,12 +31,24 @@
 }
 .copy { min-width: 0; max-width: 640px; flex: 0 1 640px; }
 .h1Line { white-space: nowrap; }
-.demoSlot {
+.animSlot {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
+}
+.anim {
+  width: 100%;
+  max-width: 600px;
+}
+
+.demoWrap {
+  position: relative;
+  margin-top: 140px;
+  padding-bottom: 64px;
+  display: flex;
+  justify-content: center;
 }
 
 .h1 {
@@ -139,5 +151,10 @@
 
   .top { flex-direction: column; align-items: stretch; }
   .copy { max-width: none; flex: none; }
-  .demoSlot { flex: none; }
+  .animSlot { flex: none; }
+  .anim { max-width: 360px; margin: 24px auto 0; }
+
+  .demoWrap {
+    margin-top: 48px;
+  }
 }

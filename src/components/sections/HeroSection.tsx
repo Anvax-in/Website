@@ -1,5 +1,6 @@
 import styles from './HeroSection.module.css'
 import HeroChatDemo from '@/components/hero/HeroChatDemo'
+import SilkFlock from '@/components/hero/SilkFlock'
 
 export default function HeroSection() {
   return (
@@ -30,9 +31,13 @@ export default function HeroSection() {
             </p>
           </div>
 
-          <div className={styles.demoSlot}>
-            <HeroChatDemo />
+          <div className={styles.animSlot}>
+            <SilkFlock className={styles.anim} />
           </div>
+        </div>
+
+        <div className={styles.demoWrap}>
+          <HeroChatDemo />
         </div>
       </div>
     </header>
