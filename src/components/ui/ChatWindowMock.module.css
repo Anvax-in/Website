@@ -232,6 +232,10 @@
 .playing .crStep,
 .playing .crAnswer { animation-play-state: running; }
 
+@media (prefers-reduced-motion: reduce) {
+  .crBubble, .crPill, .crStep, .crAnswer { animation: none !important; opacity: 1 !important; }
+}
+
 /* ── Sources / tags (industry hero only) ── */
 .sources {
   list-style: none;

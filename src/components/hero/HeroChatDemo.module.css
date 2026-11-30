@@ -1,0 +1,78 @@
+.demo {
+  width: 100%;
+  max-width: 560px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.chip {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-900);
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--slate-400);
+}
+
+.chipActive {
+  background: var(--blue-600);
+  border-color: var(--blue-600);
+  color: var(--paper);
+}
+
+.chipActive:hover {
+  border-color: var(--blue-600);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.chatCol {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.sidePanel {
+  flex: 0 0 170px;
+  background: var(--sage-50);
+  border: 1px solid var(--sage-200);
+  padding: 14px 16px;
+}
+
+.sidePanelTitle {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--sage-700);
+  margin-bottom: 8px;
+}
+
+.sidePanelBody {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink-900);
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .sidePanel {
+    flex: 1 1 100%;
+  }
+}
