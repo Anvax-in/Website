@@ -3,24 +3,20 @@ import styles from './FAQSection.module.css'
 
 const faqs = [
   {
-    q: 'Where does our data actually sit?',
+    q: 'Do we have to replace Copilot or ChatGPT?',
+    a: "No. Anvax gives the tools you already use the context they're missing.",
+  },
+  {
+    q: 'Where does our data go?',
     a: 'In your tenancy. Documents, embeddings, and inference traces are written to storage you own, in the region you choose. Anvax has no shared data plane and no cross-tenant index.',
   },
   {
-    q: 'Which models can we use, and where do they run?',
+    q: 'Which models can we use?',
     a: 'Open-weight models self-hosted alongside the workspace, or your own commercial gateway if you already hold that contract. Model access is gated per role.',
   },
   {
-    q: 'What does the audit trail contain?',
-    a: 'The prompt, the retrieved sources, the model and version, the redactions applied, the response, and any action taken. Tamper-evident and exportable.',
-  },
-  {
-    q: 'Can it run air-gapped?',
-    a: 'Yes. The on-prem tier requires no outbound connectivity, including for updates, which ship as signed offline bundles.',
-  },
-  {
-    q: 'How long until our first department is live?',
-    a: 'Three weeks is typical for private cloud, assuming your connectors are reachable and policy owners are available in week two.',
+    q: 'How long does a pilot take?',
+    a: 'One team and one workflow, live in a few weeks.',
   },
 ]
 
