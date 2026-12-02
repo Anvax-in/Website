@@ -28,7 +28,7 @@ export default function CtaSection({
           <a href={primary.href} className={styles.bookDemo}>
             {primary.label}&nbsp;&nbsp;→
           </a>
-          <Button variant="secondaryDark" href={secondary.href}>
+          <Button variant="secondaryDark" href={secondary.href} className={styles.pill}>
             {secondary.label}
           </Button>
         </div>

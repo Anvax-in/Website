@@ -1,5 +1,5 @@
 import styles from './HeroSection.module.css'
-import HeroChatDemo from '@/components/hero/HeroChatDemo'
+import HeroSearchDemo from '@/components/hero/HeroSearchDemo'
 import SilkFlock from '@/components/hero/SilkFlock'
 
 export default function HeroSection() {
@@ -37,7 +37,7 @@ export default function HeroSection() {
         </div>
 
         <div className={styles.demoWrap}>
-          <HeroChatDemo />
+          <HeroSearchDemo />
         </div>
       </div>
     </header>

@@ -3,6 +3,7 @@ import HeroSection from '@/components/sections/HeroSection'
 import PlatformDiagram from '@/components/sections/PlatformDiagram'
 import StatsSection from '@/components/sections/StatsSection'
 import ProblemSection from '@/components/sections/ProblemSection'
+import BeforeAfterSection from '@/components/sections/BeforeAfterSection'
 import ProductSection from '@/components/sections/ProductSection'
 import ConnectorsSection from '@/components/sections/ConnectorsSection'
 import CloudRulesSection from '@/components/sections/CloudRulesSection'
@@ -36,6 +37,7 @@ export default function Home() {
       <PlatformDiagram />
       <StatsSection />
       <ProblemSection />
+      <BeforeAfterSection />
       <ProductSection />
       <ConnectorsSection />
       <CloudRulesSection />

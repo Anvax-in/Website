@@ -5,7 +5,7 @@ import styles from './StatsSection.module.css'
 
 const stats = [
   { value: '4.2M', label: 'Governed queries served across deployments' },
-  { value: '80+',  label: 'Enterprise connectors in the catalogue' },
+  { value: '80+',  label: 'Enterprise connectors in the catalog' },
   { value: '9',    label: 'Regulatory frameworks mapped to controls' },
   { value: '0',    label: 'Bytes of customer data leaving your perimeter' },
 ]

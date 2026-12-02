@@ -7,8 +7,9 @@
  *
  * Rules:
  *   - Component CSS uses these tokens only. No raw hex in *.module.css.
- *   - The radius system is deliberately square: 0 everywhere except pills
- *     and the 4px inline mono chip. Do not add border-radius to components.
+ *   - The radius system is rounded: use --radius-sm/md/lg for corner
+ *     rounding, --radius-pill for pills, --radius-chip for inline mono
+ *     chips. Prefer the scale over a literal px value.
  */
 
 :root {
@@ -40,8 +41,12 @@
   /* ---- Blue — primary CTA, application layer ---- */
   --blue-700: #1D4FB0;
   --blue-600: #2F6FED;
+  --blue-200: #D6E3FC;  /* context-layer box/tag border, knowledge panel */
   --blue-100: #E8EFFD;
   --blue-50:  #EAF1FE;  /* icon plate on white */
+
+  /* ---- Diagram line (faint connector lines, platform diagram only) ---- */
+  --line-faint: #C9D2DE;
 
   /* ---- Teal — live status, knowledge layer ---- */
   --sage-700: #0A6259;
@@ -49,6 +54,10 @@
   --sage-200: #B9DFDA;  /* status pill border */
   --sage-100: #E1F2F0;
   --sage-50:  #EAF6F4;  /* status pill fill */
+
+  /* ---- Violet — agents layer (platform diagram) ---- */
+  --violet-600: #5B4FD6;
+  --violet-100: #EEEBFD;
 
   /* ---- Clay / Rust — warning & danger ---- */
   --clay-700: #8B432E;
@@ -80,6 +89,7 @@
   --border:         var(--bone-200);
   --border-strong:  var(--bone-300);
   --border-dark:    rgba(255, 255, 255, 0.14);
+  --surface-on-dark: rgba(255, 255, 255, 0.06); /* card on ink-950 panel (stats) */
   --border-on-ink:  #232A33;  /* hairline on ink-950 */
   --rule-hair:      1px;      /* inside grids */
   --rule-strong:    2px;      /* between major bands */
@@ -155,10 +165,10 @@
   --space-5: 20px; --space-6: 24px;  --space-7: 32px;  --space-8: 40px;
   --space-9: 48px; --space-10: 64px; --space-11: 80px; --space-12: 96px;
 
-  /* ---- Radii — square by design ---- */
-  --radius-sm:     0px;
-  --radius-md:     0px;
-  --radius-lg:     0px;
+  /* ---- Radii — rounded ---- */
+  --radius-sm:     8px;
+  --radius-md:     12px;
+  --radius-lg:     18px;
   --radius-button: 0px;
   --radius-chip:   4px;   /* inline mono chip only */
   --radius-pill:   999px;

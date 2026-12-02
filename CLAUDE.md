@@ -70,9 +70,12 @@ Never hand-edit the spec.
 
 - **Tokens only.** No raw hex, rgb, or px colour in any `*.module.css`. If a
   value is missing, add it to `tokens.css` rather than inlining it.
-- **Square corners.** `--radius-*` is `0` by design, except `--radius-chip` (4px,
-  inline mono chips) and `--radius-pill`. Do not add `border-radius` to
-  components. `50%` for actual circles is fine.
+- **Rounded corners.** Use `--radius-sm` (8px), `--radius-md` (12px), or
+  `--radius-lg` (18px) for corner rounding — `--radius-chip` (4px, inline mono
+  chips) and `--radius-pill` (999px) remain for their existing uses. Prefer a
+  token over a literal px value so the scale stays consistent. `--radius-button`
+  is still `0` — buttons haven't been revisited yet, don't round them without
+  asking first.
 - **Primary CTA is blue** — `var(--cta)`. Note `--accent` is still charcoal, so
   `variant="accent"` buttons look stale next to primary ones; prefer `primary`.
 - **`url()` belongs in `*.module.css`, never in `tokens.css`.** Next's global-CSS

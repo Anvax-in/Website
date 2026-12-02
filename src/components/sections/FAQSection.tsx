@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'How long does a pilot take?',
-    a: 'One team and one workflow, live in a few weeks.',
+    a: 'One team and one workflow, live in two weeks.',
   },
 ]
 
@@ -39,7 +39,16 @@ export default function FAQSection() {
       />
       <div className={styles.inner}>
         <div className={styles.layout}>
-          <h2 className={styles.h2}>The questions your security team asks first.</h2>
+          <div>
+            <div className={styles.eyebrow}>FAQ</div>
+            <h2 className={styles.h2}>The questions your security team asks first.</h2>
+            <p className={styles.more}>
+              Something else?{' '}
+              <a href="/contact" className={styles.moreLink}>
+                Talk to us <span aria-hidden="true">→</span>
+              </a>
+            </p>
+          </div>
           <IndustryFaq items={faqs} />
         </div>
       </div>

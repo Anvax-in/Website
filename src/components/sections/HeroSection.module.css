@@ -43,12 +43,17 @@
   max-width: 600px;
 }
 
+/* Search strip: a full-width band with hairlines above and below,
+   so the demo reads as its own line, not a second hero block. */
 .demoWrap {
   position: relative;
-  margin-top: 140px;
-  padding-bottom: 64px;
-  display: flex;
-  justify-content: center;
+  margin: 32px -40px 0;
+  padding: 22px 40px 20px;
+  background: var(--bone-25);
+  border-top: 1px solid var(--bone-200);
+}
+@media (max-width: 760px) {
+  .demoWrap { margin: 40px -24px 0; padding: 18px 24px; }
 }
 
 .h1 {

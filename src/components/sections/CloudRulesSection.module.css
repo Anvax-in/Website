@@ -9,8 +9,9 @@
 }
 
 .head {
+  text-align: center;
   max-width: 720px;
-  margin-bottom: 56px;
+  margin: 0 auto 56px;
 }
 
 .eyebrow {
@@ -45,6 +46,8 @@
   gap: 1px;
   background: var(--bone-200);
   border: 1px solid var(--bone-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
   margin-bottom: 56px;
 }
 
@@ -121,6 +124,8 @@
 /* ── Certification badges ── */
 .badges {
   max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (max-width: 760px) {
