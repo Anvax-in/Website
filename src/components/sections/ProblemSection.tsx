@@ -1,21 +1,27 @@
 import styles from './ProblemSection.module.css'
 
+// Feather-style 24px icon paths (stroke only)
+const ICONS = {
+  layers: 'M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5',
+  zap: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+  book: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM20 17v5H6.5A2.5 2.5 0 0 1 4 19.5',
+}
+
 const problems = [
   {
-    title: 'No scoped access',
-    body: 'Employees get all-or-nothing access to internal systems. IT has no way to assign the right tools to the right people.',
+    icon: ICONS.layers,
+    title: 'Knowledge in silos',
+    body: "Spread across dozens of systems, with no single place that knows what's true.",
   },
   {
-    title: 'Shadow AI',
-    body: 'When employees connect AI tools on their own, IT has no way to track, manage, or revoke connections.',
+    icon: ICONS.zap,
+    title: 'AI without context',
+    body: 'Every tool answers from its own training, so you get generic or wrong answers about your business.',
   },
   {
-    title: 'No audit trail or logs',
-    body: 'When an employee uses AI to take action in a system, there is no record of what happened or what data was shared.',
-  },
-  {
-    title: 'No data guardrails',
-    body: 'AI tool calls pass through third-party systems with no policy enforcement on what data is included.',
+    icon: ICONS.book,
+    title: 'No record',
+    body: 'No trail of what any AI tool saw, said, or did with your data.',
   },
 ]
 
@@ -26,16 +32,19 @@ export default function ProblemSection() {
         <div className={styles.head}>
           <div className={styles.eyebrow}>The problem</div>
           <h2 className={styles.title}>
-            Your people already use AI. You just can&apos;t see any of it.
+            Your knowledge is in silos. Your AI has no context.
           </h2>
           <p className={styles.lede}>
-            The tools that make employees faster are the ones your policy cannot
-            approve. So the work moves off-platform, and the risk moves with it.
+            Your people use several AI tools, and each one sees a different slice of
+            the business, or none of it.
           </p>
         </div>
         <div className={styles.cards}>
-          {problems.map(({ title, body }) => (
+          {problems.map(({ icon, title, body }) => (
             <div key={title} className={styles.card}>
+              <span className={styles.icon} aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={icon} /></svg>
+              </span>
               <h3 className={styles.cardTitle}>{title}</h3>
               <p className={styles.cardBody}>{body}</p>
             </div>

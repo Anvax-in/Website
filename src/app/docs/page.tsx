@@ -80,7 +80,7 @@ export default function DocsPage() {
             </p>
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Button variant="accent" href="/contact" arrow>Contact us</Button>
-              <Button variant="ghost" href="/trust#downloads">Download architecture report</Button>
+              <Button variant="ghost" href="/security#downloads">Download architecture report</Button>
             </div>
           </div>
         </div>

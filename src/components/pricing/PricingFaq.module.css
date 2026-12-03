@@ -49,3 +49,9 @@
   line-height: 20px;
   color: var(--slate-400);
 }
+
+/* FAQ head: same pattern as the homepage FAQ */
+.eyebrow { font-size: 13px; font-weight: 700; color: var(--blue-600); margin-bottom: 18px; }
+.more { margin-top: 16px; font-size: 15px; color: var(--ink-500); }
+.more a { font-weight: 700; color: var(--blue-600); text-decoration: none; }
+.more a:hover { color: var(--blue-700); }

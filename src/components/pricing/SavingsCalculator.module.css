@@ -46,6 +46,8 @@
   gap: 1px;
   background: var(--bone-200);
   border: 1px solid var(--bone-200);
+  border-radius: 22px;
+  overflow: hidden;
 }
 
 .panel {
@@ -140,6 +142,7 @@
   flex: 0 0 auto;
   margin-top: 2px;
   border: 1.5px solid var(--ink-900);
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -274,6 +277,7 @@
 
 .savingsBox {
   background: var(--ink-900);
+  border-radius: 16px;
   padding: 24px 26px;
   display: flex;
   flex-direction: column;

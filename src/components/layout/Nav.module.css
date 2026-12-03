@@ -146,6 +146,7 @@
   background: transparent;
   border: var(--rule-hair) solid var(--border);
   padding: 9px 14px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   white-space: nowrap;
   flex: none;

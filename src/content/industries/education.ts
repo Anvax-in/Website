@@ -5,7 +5,7 @@ export const education: Industry = {
   name: 'Education',
   metaDescription: 'Clear answers for students and faster admissions decisions. Anvax gives student services, admissions and compliance teams answers from your own policies and systems, inside your own perimeter.',
   hero: {
-    h1: 'Clear Answers For Students. Faster Admissions. Full Compliance.',
+    h1: 'Clear answers for students. Faster admissions. Full compliance.',
     lede: 'Give student services, admissions and compliance teams an AI assistant that works on your own policies and systems, so students get answers sooner and every decision is accountable.',
     chat: {
       workspace: 'Student services workspace',
@@ -20,17 +20,6 @@ export const education: Industry = {
       ],
       tags: [{ t: '1 student ID redacted', tone: 'ink' }, { t: 'Logged · entry 1,774,902', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · Public university',
-    title: 'How a university cut advising response time by 60%.',
-    challenge: 'Advisors manually checked academic policy, degree audits and enrolment history across separate systems for every student query.',
-    result: 'Advisors now see the full academic picture and next steps for any student in seconds.',
-    stats: [
-      { figure: '60%', label: 'faster advising responses' },
-      { figure: '9 hrs', label: 'saved per advisor, every week' },
-      { figure: '89%', label: 'of advisors use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for education',
   benefitsTitle: 'Do more with the records your institution already has.',
@@ -117,10 +106,6 @@ export const education: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'Our advisors used to check three systems to answer one policy question. Now the answer arrives with the record next to it, and students get a response the same day.',
-    role: 'Dean of Student Services · Public university',
-  },
   securityNote: 'Student names, ID numbers and other identifying details are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help advisors answer student questions faster?', a: 'Anvax checks academic policy against a student’s record and drafts a sourced recommendation. Advisors start from a complete answer instead of checking multiple systems manually.' },
@@ -128,7 +113,7 @@ export const education: Industry = {
     { q: 'Can Anvax connect to our student information and LMS systems?', a: 'Yes. Anvax connects to student information systems, learning management systems, and document and collaboration tools. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we know the answers are accurate?', a: 'Every answer shows the documents it came from. Your team can open the source in one click and check it before acting.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your private cloud. Institutions with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most institutions start with one department and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most institutions start with one department and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your institution.', body: 'We will walk you through advising, admissions and compliance workflows on sample academic data in 30 minutes.' },
 }

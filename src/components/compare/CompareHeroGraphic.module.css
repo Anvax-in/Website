@@ -143,3 +143,6 @@
     animation: none;
   }
 }
+
+/* Redesign: rounded logo tiles. */
+.tile { border-radius: 24px; }

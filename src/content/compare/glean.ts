@@ -63,12 +63,12 @@ export const glean: CompareContent = {
   competitorLogo: { kind: 'image', src: '/compare/glean-logo.png', alt: 'Glean' },
   atAGlanceTitle: 'Strong search. Different deployment model.',
   atAGlanceAnvax: [
-    { text: 'Runs on-premises, in your VPC or air-gapped', ok: true },
-    { text: 'Data never leaves your perimeter', ok: true },
+    { text: 'Managed cloud, your cloud, on-premises or air-gapped', ok: true },
+    { text: 'Always isolated to you, in your region', ok: true },
     { text: 'Open-weight models on your hardware', ok: true },
     { text: 'Redaction and audit in the data path', ok: true },
     { text: 'Platform pricing, not per seat', ok: true },
-    { text: 'Permission-aware search across your systems', ok: true },
+    { text: 'Cited answers across 100 connected systems', ok: true },
   ],
   atAGlanceCompetitor: [
     { text: 'Glean’s cloud or your AWS/GCP, operated by Glean', ok: false },
@@ -120,10 +120,10 @@ export const glean: CompareContent = {
     },
     {
       q: 'Can we move our Glean connectors across?',
-      a: 'Anvax connects to the same kinds of systems and keeps their existing permissions. Most teams are live with their first department within a few weeks.',
+      a: 'Anvax connects to the same kinds of systems and keeps their existing permissions. Most teams have their first department live in two weeks.',
     },
   ],
   ctaTitle: 'Search your knowledge without leaving your perimeter.',
   ctaBody:
-    'We will run the same searches on your kind of corpus, with every answer cited and logged inside your environment.',
+    'We will run the same questions on your kind of data, with every answer cited and logged inside your environment.',
 }

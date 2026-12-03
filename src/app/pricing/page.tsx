@@ -6,9 +6,9 @@ import OneFeePanel from '@/components/pricing/OneFeePanel'
 import PricingFaq from '@/components/pricing/PricingFaq'
 import CtaSection from '@/components/sections/CtaSection'
 
-const title = 'Pricing | Anvax'
+const title = 'Pricing: one platform licence, not per seat'
 const description =
-  'One flat annual fee for every employee. See what Microsoft 365 Copilot, ChatGPT Enterprise, Claude Enterprise and Glean would cost your organisation instead.'
+  'One price for the whole company, every seat fully included. Run it in our cloud, your cloud, or on-premises.'
 
 export const metadata: Metadata = {
   title,
@@ -32,7 +32,7 @@ export default function PricingPage() {
         title="Get a quote for your whole organisation."
         body="Tell us your headcount and where you want Anvax to run. We will come back with one annual figure and the infrastructure it needs."
         primary={{ label: 'Talk to us', href: '/contact' }}
-        secondary={{ label: 'See deployment options', href: '/deployment' }}
+        secondary={{ label: 'See deployment options', href: '/security' }}
       />
     </>
   )

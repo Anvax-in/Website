@@ -5,7 +5,7 @@ export const energy: Industry = {
   name: 'Energy',
   metaDescription: 'Keep assets running and stay compliant. Anvax gives asset, safety and field teams answers from your own maintenance records and systems, inside your own perimeter.',
   hero: {
-    h1: 'Keep Assets Running. Stay Compliant. Move Faster In The Field.',
+    h1: 'Keep assets running. Stay compliant. Move faster in the field.',
     lede: 'Give asset, safety and field teams an AI assistant that works on your own maintenance records, safety standards and systems, so engineers get answers in seconds and outages are rarer.',
     chat: {
       workspace: 'Operations workspace',
@@ -20,17 +20,6 @@ export const energy: Industry = {
       ],
       tags: [{ t: '1 technician ID redacted', tone: 'ink' }, { t: 'Logged · entry 4,420,017', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · Regional power generator',
-    title: 'How a power generator cut unplanned downtime by 33%.',
-    challenge: 'Engineers manually checked maintenance logs, safety procedures and parts inventory across separate systems before every repair decision.',
-    result: 'Engineers now see the full equipment history and next steps for any asset in seconds.',
-    stats: [
-      { figure: '33%', label: 'less unplanned downtime' },
-      { figure: '8 hrs', label: 'saved per engineer, every week' },
-      { figure: '90%', label: 'of field staff use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for energy',
   benefitsTitle: 'Do more with the asset data you already have.',
@@ -119,10 +108,6 @@ export const energy: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'Our engineers used to check three systems to make one call on a turbine. Now the answer arrives with the maintenance history next to it, and repairs happen the same day.',
-    role: 'Head of Asset Management · Regional power generator',
-  },
   securityNote: 'Technician IDs, site access codes and other identifying details are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help engineers make maintenance decisions faster?', a: 'Anvax pulls equipment history, manuals and past repairs for an asset into a ready-to-review recommendation. Engineers start from a complete, sourced draft instead of checking multiple systems manually.' },
@@ -130,7 +115,7 @@ export const energy: Industry = {
     { q: 'Can Anvax connect to our asset management and SCADA systems?', a: 'Yes. Anvax connects to asset management, maintenance, trading and document systems. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we know the answers are accurate?', a: 'Every answer shows the documents it came from. Your team can open the source in one click and check it before acting.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your private cloud. Sites with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most operators start with one site and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most operators start with one site and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your operation.', body: 'We will walk you through maintenance, safety and field workflows on sample operational data in 30 minutes.' },
 }

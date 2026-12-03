@@ -20,13 +20,11 @@ export type Industry = {
   name: string
   metaDescription: string
   hero: { h1: string; lede: string; chat: ChatMock }
-  story: { label: string; title: string; challenge: string; result: string; stats: { figure: string; label: string }[] }
   benefitsEyebrow: string
   benefitsTitle: string
   benefits: { icon: string; title: string; body: string }[]
   teamsTitle: string
   teams: { team: string; title: string; body: string; points: { t: string; d: string; icon?: string }[]; tint: 'blue' | 'sage' | 'bone'; mock: Mock }[]
-  quote: { text: string; role: string }
   securityNote: string
   faqs: { q: string; a: string }[]
   cta: { title: string; body: string }

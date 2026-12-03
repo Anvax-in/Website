@@ -1,27 +1,47 @@
 # Anvax
 
-> The governed AI workspace for enterprises that cannot put their data into ChatGPT, Glean, or Copilot.
+> The context layer for business AI: Anvax connects a company's systems, understands how the business works, and gives every AI tool cited, governed answers inside the company's own cloud.
 
-Anvax is a private-deployment AI platform, search, chat, agents, and governance, that runs entirely inside a customer's own infrastructure (private cloud, sovereign cloud partner, or air-gapped on-prem). No customer data transits Anvax systems. Every deployment is tenant-isolated with an immutable audit trail, PII redaction, and framework-mapped controls.
+Anvax is a context layer with three parts, Knowledge (100 connectors, permissions inherited), Intelligence (how people and business context relate) and Guard (threat detection, PII redaction, policy guardrails, audit trail), that runs entirely inside a customer's own infrastructure (private cloud, sovereign cloud partner, or air-gapped on-prem). No customer data transits Anvax systems. Every deployment is tenant-isolated with an immutable audit trail, PII redaction, and framework-mapped controls.
 
-## Core capabilities
+## Products
 
-- **Search**: Hybrid retrieval (dense + BM25) across document corpora with paragraph-level citations and permission-checked access at query time.
-- **Chat**: Grounded multi-turn chat anchored to retrieved context. Tenant-isolated threads. Model says "not found in corpus" rather than fabricating.
-- **Agents**: Persistent agents that monitor regulatory feeds, classify new circulars, and route findings. Explicit action whitelist. Human approval gate.
-- **Governance**: Immutable SHA-256-chained audit trail, policy engine, PII redaction, and framework control mappings, wired into every capability, not configurable afterthoughts.
+- **Anvax Assistant** (/platform/assistant): Ask in plain language and get cited answers from every connected system, scoped to what each person can open. Hybrid retrieval (dense + BM25) with paragraph-level citations.
+- **Anvax Agents** (/platform/agents): Multi-step work across connected systems on a schedule or trigger, with an explicit action whitelist and human approval on write actions.
+- **Anvax MCP** (/connectors#ai-tools): The same governed context served to Microsoft Copilot, ChatGPT and Claude through MCP.
+
+## Security and governance (/security)
+
+- Anvax Guard: eight layers on every query: encrypted transport, identity (SSO/SCIM), permissions checked at query time, PII redaction, policy, runtime protection (prompt-injection isolation), action approval, audit chain.
+- Hash-chained, append-only audit trail with scheduled export; policy engine; human approval on write actions; evidence packs per control.
+- Certified: SOC 2 Type II, ISO/IEC 27001, ISO 42001, HIPAA. Controls mapped to GDPR, EU AI Act, DORA, NIST AI RMF.
 
 ## Deployment tiers
 
+- Managed cloud, run by Anvax in a dedicated, isolated environment in the customer's chosen region (99.9% uptime SLA).
 - Private cloud, deployed inside the customer's own AWS, Azure, or GCP account, any region.
 - Sovereign cloud partners, Yotta, NxtGen (India); AWS GovCloud (US); others by request.
 - On-prem / air-gapped, full capability stack, no outbound network dependency.
 
-## Connectors (60+)
+## Connectors (100, /connectors)
 
-Enterprise: Google Drive, Slack, Microsoft Teams, Gmail, Dropbox, Salesforce, SharePoint, GitHub, Notion, Jira, Confluence, Discord, AWS S3, HubSpot, GitLab, Google Storage, Box, Airtable, Asana, Zendesk, Snowflake, Bitbucket, ClickUp, Linear, Oracle Storage, Cloudflare R2, Coda, Gong, Fireflies, GitBook, Guru, Outline, Google Sites, Discourse, Egnyte, Document360, BookStack, Slab, Highspot, ProductBoard, Braintrust, Drupal Wiki, Web Scraper, Email/IMAP, File Upload, Wikipedia, MediaWiki, Loopio, Freshdesk, Zulip, Zoho Books
+Most-used first within each category.
 
-India regional pack: RBI Circulars, SEBI, IRDAI, NPCI/UPI, GST Portal, DigiLocker, MCA21, Account Aggregator, Tally
+Documents and knowledge: SharePoint, Google Drive, Microsoft OneDrive, Confluence, Box, Dropbox, Notion, DocuSign, OpenText, Microsoft OneNote, Google Sites, Egnyte, Guru, Coda, GitBook, Canvas LMS, Document360, Slab, Outline, Axero, DigiLocker
+
+Conversations: Microsoft Outlook, Microsoft Teams, Gmail, Slack, Zoom, Google Calendar, Google Chat, Webex, Email / IMAP, Loom, Gong, Fireflies, Fathom
+
+Customers and support: Salesforce, ServiceNow, Microsoft Dynamics 365, HubSpot, Zendesk, Intercom, Freshdesk, Freshservice, Pipedrive, Highspot, Front, Loopio
+
+Projects and engineering: Jira, GitHub, Jira Service Management, GitLab, Datadog, Asana, monday.com, Trello, Azure DevOps, PagerDuty, Figma, Smartsheet, Bitbucket, Miro, ClickUp, Linear, ProductBoard, TestRail, YouTrack, Braintrust
+
+Data and storage: AWS S3, Snowflake, Microsoft SQL Server, PostgreSQL, MySQL, Oracle Database, Google BigQuery, Databricks, Power BI, Tableau, MongoDB, Elasticsearch, Azure Blob Storage, Google Cloud Storage, Amazon Redshift, Airtable, Oracle Storage, Cloudflare R2
+
+Finance, ERP and HR: SAP S/4HANA, Workday, Oracle Fusion ERP, Oracle NetSuite, SAP SuccessFactors, QuickBooks, Xero, Zoho Books, Tally
+
+Identity and access: Microsoft Entra ID, Active Directory, Okta
+
+Web and files: WordPress, Web Scraper, File Upload, Wikipedia
 
 ## Trust and compliance
 
@@ -29,8 +49,8 @@ India regional pack: RBI Circulars, SEBI, IRDAI, NPCI/UPI, GST Portal, DigiLocke
 - Read-only connectors, Anvax never writes to source systems
 - SSO/SCIM via SAML 2.0 / OIDC and SCIM 2.0
 - No model training on customer data, ever
-- Framework mappings: SOC 2, ISO 27001, GDPR, EU AI Act, DORA, NIST AI RMF, RBI FREE-AI, India DPDP
-- Certifications in progress: SOC 2 Type II, ISO 27001
+- Framework mappings: SOC 2, ISO 27001, ISO 42001, GDPR, EU AI Act, DORA, NIST AI RMF
+- Certified: SOC 2 Type II, ISO 27001, ISO 42001, HIPAA
 
 ## Industries served
 

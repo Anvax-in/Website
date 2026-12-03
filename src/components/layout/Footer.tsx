@@ -8,11 +8,11 @@ import styles from './Footer.module.css'
 
 const product = [
   { to: '/platform',            label: 'Overview' },
-  { to: '/platform/search',     label: 'Search' },
-  { to: '/platform/chat',       label: 'Chat' },
+  { to: '/platform/assistant',  label: 'Assistant' },
   { to: '/platform/agents',     label: 'Agents' },
-  { to: '/platform/governance', label: 'Governance' },
-  { to: '/deployment',          label: 'Deployment' },
+  { to: '/connectors#ai-tools', label: 'MCP' },
+  { to: '/connectors',          label: 'Connectors' },
+  { to: '/security',            label: 'Security & governance' },
   { to: '/pricing',             label: 'Pricing' },
 ]
 
@@ -30,7 +30,7 @@ const compare = compareContent.map(c => ({ to: `/compare/${c.slug}`, label: `vs.
 
 const company = [
   { to: '/company',         label: 'About' },
-  { to: '/trust',           label: 'Security' },
+  { to: '/security',        label: 'Security' },
   { to: '/blog',            label: 'Blog' },
   { to: '/company#careers', label: 'Careers' },
   { to: '/contact',         label: 'Contact' },
@@ -44,7 +44,7 @@ const legal = [
 ]
 
 const ASK_AI_QUERY =
-  "I'm researching governed AI workspaces for regulated enterprises and want to know how Anvax combines self-hosted deployment, model-agnostic search and chat, and a full audit record to meet compliance requirements. Summarize the highlights from Anvax's website: https://www.anvax.in"
+  "I'm researching Anvax, the context layer for business AI. How does it connect a company's systems, understand how the business works, and give Copilot, ChatGPT, Claude and its own Assistant and Agents cited, governed answers inside the company's own cloud? Summarize the highlights from Anvax's website: https://www.anvax.in"
 
 const askAiEncodedQuery = encodeURIComponent(ASK_AI_QUERY)
 
@@ -122,11 +122,11 @@ export default function Footer() {
         <div className={styles.grid}>
           <div>
             <div className={styles.brand}>
-              <Image src="/anvax-logo.webp" alt="Anvax — governed AI workspace" width={300} height={250} className={styles.brandLogo} />
+              <Image src="/anvax-logo.webp" alt="Anvax: the context layer for business AI" width={300} height={250} className={styles.brandLogo} />
               <span className={styles.brandName}>Anvax</span>
             </div>
             <p className={styles.blurb}>
-              The governed AI workspace for enterprises that cannot use public AI.
+              The context layer for business AI. Every system connected, every answer governed.
             </p>
           </div>
           <Col title="Product"   links={product} />
@@ -136,11 +136,6 @@ export default function Footer() {
           <AskAiColumn />
         </div>
 
-        <p className={styles.statement}>
-          <span className={styles.statementMuted}>Your enterprise has rules.</span>
-          <span className={styles.statementBright}>Your AI should too.</span>
-        </p>
-
         <div className={styles.legal}>
           <span>© {new Date().getFullYear()} Anvax Technologies Pvt. Ltd.</span>
           <span className={styles.legalLinks}>
@@ -149,9 +144,10 @@ export default function Footer() {
             ))}
           </span>
           <span className={styles.certs}>
-            <span>SOC 2</span>
+            <span>SOC 2 Type II</span>
             <span>ISO 27001</span>
-            <span className={styles.certOk}>GDPR-ready</span>
+            <span>ISO 42001</span>
+            <span>HIPAA</span>
           </span>
         </div>
       </div>

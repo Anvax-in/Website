@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import CtaSection from '@/components/sections/CtaSection'
+import { CONNECTOR_COUNT } from '@/content/connectors'
 import { notFound } from 'next/navigation'
 import Button from '@/components/ui/Button'
 import Reveal from '@/components/ui/Reveal'
@@ -45,7 +47,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             </div>
           </div>
           <ChatWindowMock
-            label={`Chat · ${ind.hero.chat.workspace}`}
+            label={`Assistant · ${ind.hero.chat.workspace}`}
             question={ind.hero.chat.question}
             middle={
               <>
@@ -81,7 +83,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                     <span className={chatMockStyles.mockChatGovernedDot} />
                     Governed
                   </span>
-                  <span className={chatMockStyles.mockChatCorpora}>All corpora</span>
+                  <span className={chatMockStyles.mockChatCorpora}>All sources</span>
                 </div>
                 <div className={chatMockStyles.mockChatInputRow}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--slate-400)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }} aria-hidden="true">
@@ -110,17 +112,22 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </header>
 
+      {/* What a pilot looks like (replaces the illustrative customer story) */}
       <section className={styles.storyWrap}>
         <div className="container">
           <Reveal className={styles.story}>
             <div className={styles.storyMain}>
-              <div className={styles.storyLabel}>{ind.story.label}</div>
-              <h2>{ind.story.title}</h2>
-              <h3>The challenge</h3><p>{ind.story.challenge}</p>
-              <h3>The result</h3><p>{ind.story.result}</p>
+              <div className={styles.storyLabel}>What a pilot looks like</div>
+              <h2>Start with {ind.teams[0].team.toLowerCase()}. Live in two weeks.</h2>
+              <h3>Week one</h3><p>We connect the systems that team already uses, inside your environment, with every permission carried over.</p>
+              <h3>Week two</h3><p>The team asks its real questions and runs one workflow end to end. You see every answer, source and audit entry before anyone else joins.</p>
             </div>
             <div className={styles.storyStats}>
-              {ind.story.stats.map(s => (
+              {[
+                { figure: '2 weeks', label: 'from kickoff to live' },
+                { figure: '1 team', label: 'and one workflow to start' },
+                { figure: String(CONNECTOR_COUNT), label: 'systems it can connect to' },
+              ].map(s => (
                 <div key={s.label}><div className={styles.storyFigure}>{s.figure}</div><div>{s.label}</div></div>
               ))}
             </div>
@@ -189,15 +196,6 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         </div>
       </section>
 
-      <section className={styles.quoteBand}>
-        <div className="container">
-          <Reveal className={styles.quote}>
-            <span className={styles.quoteMark} aria-hidden>&ldquo;</span>
-            <p>{ind.quote.text}</p>
-            <div>{ind.quote.role}</div>
-          </Reveal>
-        </div>
-      </section>
 
       {/* Connectors section intentionally omitted for now. */}
 
@@ -211,7 +209,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             </div>
             <div className={styles.secItems}>
               {[
-                ['lock', 'Stays in your environment', 'Deploy on-premises or in your private cloud. Nothing is sent outside.'],
+                ['lock', 'Stays in your environment', 'Runs in an environment isolated to you: our managed cloud, your private cloud or on-premises.'],
                 ['shield', 'Sensitive details protected', ind.securityNote],
                 ['layers', 'Permissions respected', 'People only find what they already have access to.'],
                 ['audit', 'Every answer traceable', 'Sources and actions are recorded, so you can always show your work.'],
@@ -229,22 +227,22 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <section className={styles.band}>
         <div className="container">
           <Reveal className={styles.secGrid}>
-            <h2 className={styles.h2}>FAQs</h2>
+            <div>
+              <div className={styles.eyebrow}>FAQ</div>
+              <h2 className={styles.h2}>{`Questions from ${ind.name.toLowerCase()} teams.`}</h2>
+              <p className={styles.faqMore}>Something else? <a href="/contact">Talk to us <span aria-hidden="true">→</span></a></p>
+            </div>
             <IndustryFaq items={ind.faqs} />
           </Reveal>
         </div>
       </section>
 
-      <section className={styles.cta}>
-        <div className={`container ${styles.ctaInner}`}>
-          <h2>{ind.cta.title}</h2>
-          <p>{ind.cta.body}</p>
-          <div className={styles.ctas}>
-            <Button href="/contact" arrow variant="primary">Book a demo</Button>
-            <Button href="/security" variant="secondaryDark">Security and trust</Button>
-          </div>
-        </div>
-      </section>
+      <CtaSection
+        title={ind.cta.title}
+        body={ind.cta.body}
+        primary={{ label: 'Book a demo', href: '/contact' }}
+        secondary={{ label: 'Security and governance', href: '/security' }}
+      />
     </>
   )
 }

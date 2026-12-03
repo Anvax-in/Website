@@ -87,3 +87,16 @@
   .secGrid > :last-child { grid-column: 1; }
   .ctaInner { padding-top: 72px; padding-bottom: 72px; }
 }
+
+/* Redesign: rounded corners, matching the product pages. */
+.hero { overflow: hidden; }
+.glanceCard, .pillar, .fitCol { border-radius: 22px; }
+.iconSquare { border-radius: 12px; }
+.jumpLinks { border-radius: 16px; overflow: hidden; }
+.matrix { border-radius: 18px; overflow: hidden; }
+.matrixHeadLogo { border-radius: 6px; }
+
+/* FAQ head: same pattern as the homepage FAQ */
+.faqMore { margin-top: 16px; font-size: 15px; color: var(--ink-500); }
+.faqMore a { font-weight: 700; color: var(--blue-600); text-decoration: none; }
+.faqMore a:hover { color: var(--blue-700); }

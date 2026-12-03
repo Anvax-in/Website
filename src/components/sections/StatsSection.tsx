@@ -5,9 +5,9 @@ import styles from './StatsSection.module.css'
 
 const stats = [
   { value: '4.2M', label: 'Governed queries served across deployments' },
-  { value: '180+', label: 'Enterprise connectors in the catalogue' },
-  { value: '9',    label: 'Regulatory frameworks mapped to controls' },
-  { value: '0',    label: 'Bytes of customer data leaving your perimeter' },
+  { value: '100',   label: 'Enterprise connectors in the catalog' },
+  { value: '8',    label: 'Layers of Anvax Guard on every query' },
+  { value: '2 weeks', label: 'From kickoff to your first team live' },
 ]
 
 function parseStat(raw: string) {

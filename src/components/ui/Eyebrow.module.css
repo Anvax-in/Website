@@ -1,9 +1,9 @@
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--amber-700);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--blue-600);
   display: flex;
   align-items: center;
   justify-content: flex-start;

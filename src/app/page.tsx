@@ -1,30 +1,30 @@
 import type { Metadata } from 'next'
 import HeroSection from '@/components/sections/HeroSection'
+import PlatformDiagram from '@/components/sections/PlatformDiagram'
 import StatsSection from '@/components/sections/StatsSection'
 import ProblemSection from '@/components/sections/ProblemSection'
+import BeforeAfterSection from '@/components/sections/BeforeAfterSection'
 import ProductSection from '@/components/sections/ProductSection'
 import ConnectorsSection from '@/components/sections/ConnectorsSection'
-import DeploymentSection from '@/components/sections/DeploymentSection'
-import JurisdictionSection from '@/components/sections/JurisdictionSection'
-import PillarsSection from '@/components/sections/PillarsSection'
+import CloudRulesSection from '@/components/sections/CloudRulesSection'
 import FAQSection from '@/components/sections/FAQSection'
 import CtaSection from '@/components/sections/CtaSection'
 
-const ogImageUrl = `https://www.anvax.in/api/og?title=${encodeURIComponent('Governed AI Workspace')}`
+const ogImageUrl = `https://www.anvax.in/api/og?title=${encodeURIComponent('The context layer for business AI')}`
 
 export const metadata: Metadata = {
-  title: 'Anvax | Governed AI Workspace',
-  description: "The AI workspace for enterprises that cannot put data into ChatGPT or Copilot. Model-agnostic, with a full audit record.",
+  title: 'Anvax: the context layer for business AI',
+  description: "Anvax connects your systems once, keeps their permissions, and gives Copilot, ChatGPT, Claude and Anvax's own Assistant and Agents the same governed context, inside an environment isolated to you.",
   openGraph: {
-    title: 'Anvax | Governed AI Workspace',
-    description: "The AI workspace for enterprises that cannot put data into ChatGPT or Copilot. Model-agnostic, with a full audit record.",
+    title: 'Anvax: the context layer for business AI',
+    description: "Anvax connects your systems once, keeps their permissions, and gives Copilot, ChatGPT, Claude and Anvax's own Assistant and Agents the same governed context, inside an environment isolated to you.",
     url: 'https://www.anvax.in',
     images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Anvax' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Anvax | Governed AI Workspace',
-    description: "The AI workspace for enterprises that cannot put their data into ChatGPT, Glean, or Copilot. Audited and inside your perimeter.",
+    title: 'Anvax: the context layer for business AI',
+    description: "Anvax connects your systems once, keeps their permissions, and gives Copilot, ChatGPT, Claude and Anvax's own Assistant and Agents the same governed context, inside an environment isolated to you.",
     images: [ogImageUrl],
   },
   alternates: { canonical: 'https://www.anvax.in', languages: { 'x-default': 'https://www.anvax.in', en: 'https://www.anvax.in' } },
@@ -34,13 +34,13 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <PlatformDiagram />
       <StatsSection />
       <ProblemSection />
+      <BeforeAfterSection />
       <ProductSection />
       <ConnectorsSection />
-      <DeploymentSection />
-      <JurisdictionSection />
-      <PillarsSection />
+      <CloudRulesSection />
       <FAQSection />
       <CtaSection />
     </>

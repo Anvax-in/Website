@@ -5,7 +5,7 @@ export const apartCards: ApartCard[] = [
   {
     icon: 'residency',
     title: 'Runs where your data lives',
-    body: 'On your servers, your private cloud or fully air-gapped. The same product in every deployment.',
+    body: 'In a managed environment isolated to you, your private cloud, on your servers or fully air-gapped. The same product in every deployment.',
   },
   {
     icon: 'shieldPlain',
@@ -31,14 +31,14 @@ const sharedGroups: { title: string; parameters: SharedParameter[] }[] = [
       {
         name: 'Where it runs',
         anvax: [
-          { text: 'Runs on your servers, in your private cloud or fully air-gapped.', ok: true },
+          { text: 'Runs in a dedicated managed environment, your private cloud, on your servers or fully air-gapped.', ok: true },
           { text: 'The same product in every deployment, not a reduced on-prem edition.', ok: true },
         ],
       },
       {
         name: 'Data residency',
         anvax: [
-          { text: 'Index, prompts, outputs and logs stay in infrastructure you control.', ok: true },
+          { text: 'Index, prompts, outputs and logs stay in an environment isolated to you, in your region.', ok: true },
           { text: 'Nothing leaves your perimeter unless a policy you wrote allows it.', ok: true },
         ],
       },
@@ -97,7 +97,7 @@ const sharedGroups: { title: string; parameters: SharedParameter[] }[] = [
       {
         name: 'Enterprise search',
         anvax: [
-          { text: 'Permission-aware search across documents, tickets, CRM and data platforms.', ok: true },
+          { text: 'Permission-aware answers across 100 connected systems: documents, tickets, CRM and data platforms.', ok: true },
           { text: 'Every answer cites the source it came from.', ok: true },
         ],
       },
@@ -105,7 +105,7 @@ const sharedGroups: { title: string; parameters: SharedParameter[] }[] = [
         name: 'Workflows and agents',
         anvax: [
           { text: 'Ready-made workflows for regulated teams, editable by your staff.', ok: true },
-          { text: 'Agents run inside the same governance pipeline as chat.', ok: true },
+          { text: 'Agents run inside the same governance pipeline as the Assistant, with human approval on every change.', ok: true },
         ],
       },
     ],
@@ -123,7 +123,7 @@ const sharedGroups: { title: string; parameters: SharedParameter[] }[] = [
       {
         name: 'Time to value',
         anvax: [
-          { text: 'First team live within a few weeks.', ok: true },
+          { text: 'First team live in two weeks.', ok: true },
           { text: 'Start with one department and two or three workflows, then expand.', ok: true },
         ],
       },

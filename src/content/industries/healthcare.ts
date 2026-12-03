@@ -5,7 +5,7 @@ export const healthcare: Industry = {
   name: 'Healthcare',
   metaDescription: 'Draft discharge summaries faster and keep every care plan on track. Anvax gives clinical, care coordination and compliance teams answers from your own records and systems, inside your own perimeter.',
   hero: {
-    h1: 'Clear Charts. Faster Discharges. Fewer Gaps In Care.',
+    h1: 'Clear charts. Faster discharges. Fewer gaps in care.',
     lede: 'Give clinical, care coordination and compliance teams an AI assistant that works on your own records and systems, so clinicians find answers in seconds and spend their time with patients.',
     chat: {
       workspace: 'Clinical workspace',
@@ -20,17 +20,6 @@ export const healthcare: Industry = {
       ],
       tags: [{ t: '3 health details redacted', tone: 'ink' }, { t: 'Logged · entry 6,214,502', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · Regional hospital network',
-    title: 'How a hospital network cut discharge documentation time by 45%.',
-    challenge: 'Nurses and residents pulled medication histories, prior notes and protocol references from four different systems before every discharge summary.',
-    result: 'Clinicians now start from a complete, sourced draft and spend their time on the clinical judgement call.',
-    stats: [
-      { figure: '45%', label: 'faster discharge summaries' },
-      { figure: '7 hrs', label: 'saved per clinician, every week' },
-      { figure: '91%', label: 'of residents use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for healthcare',
   benefitsTitle: 'Do more with the records your hospital already has.',
@@ -124,10 +113,6 @@ export const healthcare: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'We used to spend an hour pulling a chart together before every discharge. Now our residents start from a complete draft and spend their time on the judgement call.',
-    role: 'Chief Medical Information Officer · Regional hospital network',
-  },
   securityNote: 'Patient names, medical record numbers and other identifiers are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help clinical teams draft discharge summaries faster?', a: 'Anvax pulls medication history, labs, prior notes and protocol references for a patient into your discharge summary template. Clinicians start from a complete draft where every figure links back to its source, then review and refine it instead of building it from scratch.' },
@@ -135,7 +120,7 @@ export const healthcare: Industry = {
     { q: 'Can Anvax connect to our EHR and care management systems?', a: 'Yes. Anvax connects to EHR, care management, referral and document systems. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we know the answers are accurate?', a: 'Every answer shows the documents it came from. Your team can open the source in one click and check it before acting.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your private cloud. Hospitals with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most hospitals start with one department and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most hospitals start with one department and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your hospital.', body: 'We will walk you through documentation, care coordination and compliance workflows on sample clinical data in 30 minutes.' },
 }

@@ -41,10 +41,10 @@ const openRoles = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Company | Anvax',
-  description: "Who we are, what we're building, and why we started in the world's hardest data-residency market.",
-  openGraph: { title: 'Company | Anvax', description: "Who we are, what we're building, and why we started in the world's hardest data-residency market.", url: 'https://www.anvax.in/company' },
-  twitter: { card: 'summary_large_image', title: 'Company | Anvax', description: "Built under the hardest data-residency regime. Sold everywhere data cannot leave." },
+  title: 'About Anvax',
+  description: 'We build the context layer that lets every AI tool understand your business, under your rules and inside your cloud.',
+  openGraph: { title: 'About Anvax', description: 'We build the context layer that lets every AI tool understand your business, under your rules and inside your cloud.', url: 'https://www.anvax.in/company' },
+  twitter: { card: 'summary_large_image', title: 'About Anvax', description: 'We build the context layer that lets every AI tool understand your business, under your rules and inside your cloud.' },
   alternates: { canonical: 'https://www.anvax.in/company', languages: { 'x-default': 'https://www.anvax.in/company', en: 'https://www.anvax.in/company' } },
 }
 
@@ -97,7 +97,7 @@ export default function Company() {
               </p>
               <p className={styles.visionPara}>
                 Our goal: every compliance team at every regulated enterprise, in London, Dubai,
-                Singapore, or Mumbai, has a workspace where they can search their corpus, run
+                Singapore, or Mumbai, has a workspace where they can search their own documents, run
                 their workflows, and produce audit-ready outputs, without their CISO losing sleep
                 or their examiner asking hard questions.
               </p>

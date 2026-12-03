@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import CtaSection from '@/components/sections/CtaSection'
 import { Fragment } from 'react'
 import { notFound } from 'next/navigation'
 import Eyebrow from '@/components/ui/Eyebrow'
@@ -105,7 +106,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
       <section className="section">
         <div className="container">
           <Reveal>
-            <SectionHead eyebrow="What sets Anvax apart" title="AI your regulator can inspect, on infrastructure you control." />
+            <SectionHead center eyebrow="What sets Anvax apart" title="AI your regulator can inspect, on infrastructure you control." />
           </Reveal>
           <Reveal className={styles.pillars}>
             {apartCards.map(card => (
@@ -212,22 +213,22 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
       <section className="section alt">
         <div className="container">
           <Reveal className={styles.secGrid}>
-            <h2 className={styles.h2}>FAQs</h2>
+            <div>
+              <Eyebrow>FAQ</Eyebrow>
+              <h2 className={styles.h2}>{`Questions about Anvax and ${c.competitorName}.`}</h2>
+              <p className={styles.faqMore}>Something else? <a href="/contact">Talk to us <span aria-hidden="true">→</span></a></p>
+            </div>
             <IndustryFaq items={c.faqs} />
           </Reveal>
         </div>
       </section>
 
-      <section className={styles.cta}>
-        <div className={`container ${styles.ctaInner}`}>
-          <h2>{c.ctaTitle}</h2>
-          <p>{c.ctaBody}</p>
-          <div className={styles.ctas}>
-            <Button href="/contact" arrow variant="primary">Book a demo</Button>
-            <Button href="/deployment" variant="secondaryDark">See deployment options</Button>
-          </div>
-        </div>
-      </section>
+      <CtaSection
+        title={c.ctaTitle}
+        body={c.ctaBody}
+        primary={{ label: 'Book a demo', href: '/contact' }}
+        secondary={{ label: 'See deployment options', href: '/security#deploy' }}
+      />
     </>
   )
 }

@@ -5,7 +5,7 @@ export const legal: Industry = {
   name: 'Legal & Professional Services',
   metaDescription: 'Research faster and review contracts with confidence. Anvax gives associates, partners and compliance teams answers from your own matter files and precedent library, inside your own perimeter.',
   hero: {
-    h1: 'Research Faster. Draft With Confidence. Protect Privilege.',
+    h1: 'Research faster. Draft with confidence. Protect privilege.',
     lede: 'Give associates, partners and compliance teams an AI assistant that works on your own matter files and precedent library, so research takes minutes and every answer stays privileged.',
     chat: {
       workspace: 'Matter workspace',
@@ -20,17 +20,6 @@ export const legal: Industry = {
       ],
       tags: [{ t: '2 client names redacted', tone: 'ink' }, { t: 'Logged · entry 3,318,204', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · Mid-size commercial law firm',
-    title: 'How a commercial firm cut due diligence review time in half.',
-    challenge: 'Associates spent days manually reviewing contracts clause by clause for every disclosure exercise, often duplicating work across deal teams.',
-    result: 'Associates now start from a flagged, sourced review and spend their time on judgement calls that matter.',
-    stats: [
-      { figure: '50%', label: 'faster due diligence reviews' },
-      { figure: '11 hrs', label: 'saved per associate, every week' },
-      { figure: '92%', label: 'of associates use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for legal & professional services',
   benefitsTitle: 'Do more with the matter files your firm already has.',
@@ -117,10 +106,6 @@ export const legal: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'We used to spend days on a due diligence review. Now our associates start from a flagged draft and spend their time on the calls that actually need judgement.',
-    role: 'Managing Partner · Commercial law firm',
-  },
   securityNote: 'Client names, matter numbers and privileged details are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help associates research faster?', a: 'Anvax searches precedent, case law and matter files together and drafts a sourced research memo. Associates start from a complete draft where every citation links back to its source, then review and refine it instead of starting from a blank page.' },
@@ -128,7 +113,7 @@ export const legal: Industry = {
     { q: 'Can Anvax connect to our document management and matter systems?', a: 'Yes. Anvax connects to document management, matter management, billing and collaboration tools. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we protect privilege?', a: 'Every answer shows the documents it came from, and access follows your existing matter-level permissions, so privilege is preserved exactly as it is today.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your private cloud. Firms with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most firms start with one practice group and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most firms start with one practice group and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your firm.', body: 'We will walk you through research, review and compliance workflows on sample matter data in 30 minutes.' },
 }
