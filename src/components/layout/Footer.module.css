@@ -80,24 +80,6 @@
 .aiTile:hover { color: var(--paper); transform: translateY(-3px); }
 .aiTile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-/* ---- statement ---- */
-.statement {
-  margin: var(--space-11) 0 0;
-  font-family: var(--font-heading);
-  font-weight: var(--font-heading-weight);
-  font-size: clamp(44px, 6.8vw, 84px);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-.statementMuted {
-  display: block;
-  color: var(--fg-on-dark-2);
-}
-.statementBright {
-  display: block;
-  color: var(--fg-on-dark);
-}
-
 /* ---- legal bar ---- */
 .legal {
   margin-top: var(--space-10);
@@ -128,6 +110,5 @@
   .footer    { padding: var(--space-9) 0 var(--space-7); }
   .inner     { padding: 0 var(--site-gutter-sm); }
   .grid      { grid-template-columns: 1fr; gap: var(--space-7); }
-  .statement { margin-top: var(--space-9); }
   .legal     { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
 }

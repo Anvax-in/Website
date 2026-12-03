@@ -280,31 +280,33 @@
   line-height: 23px;
   color: var(--ink-500);
 }
+.statsBand {
+  padding: 52px 0;
+  background: var(--ink-950);
+}
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 48px;
+  gap: 32px 40px;
 }
 .stat {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 24px;
-  border-radius: 20px;
-  background: var(--paper);
-  border: 1px solid var(--bone-200);
+  gap: 10px;
 }
 .stat strong {
-  font-size: 32px;
+  font-size: clamp(32px, 3.4vw, 46px);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--ink-900);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
 }
 .stat span {
-  font-size: 14px;
-  line-height: 21px;
-  color: var(--ink-500);
+  font-size: 14.5px;
+  line-height: 22px;
+  color: var(--fg-on-dark-2);
+  max-width: 30ch;
 }
 
 /* ── Governance ── */
@@ -367,8 +369,7 @@
   .core strong { font-size: 14px; }
   .core span { font-size: 11px; }
   .govCards { grid-template-columns: 1fr; }
-  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .stat { padding: 18px; }
-  .stat strong { font-size: 24px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .statsBand { padding: 40px 0; }
   .certBand { padding: 64px 0; }
 }

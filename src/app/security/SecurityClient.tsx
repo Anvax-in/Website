@@ -194,6 +194,11 @@ export default function SecurityClient() {
               ))}
             </ol>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.statsBand}>
+        <div className="container">
           <div className={styles.stats}>
             {STATS.map((s) => (
               <div key={s.num} className={styles.stat}>

@@ -7,7 +7,11 @@ export default function PricingFaq(): JSX.Element {
     <section className={styles.section}>
       <div className={styles.inner}>
         <div className={styles.grid}>
-          <h2 className={styles.h2}>FAQs</h2>
+          <div>
+            <div className={styles.eyebrow}>FAQ</div>
+            <h2 className={styles.h2}>Questions about pricing.</h2>
+            <p className={styles.more}>Something else? <a href="/contact">Talk to us <span aria-hidden="true">→</span></a></p>
+          </div>
           <IndustryFaq items={faqs} />
         </div>
         <p className={styles.sourcesNote}>{faqSourcesNote}</p>
