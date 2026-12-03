@@ -26,8 +26,8 @@ export default function HeroSection() {
               </a>
             </div>
             <p className={styles.tagline}>
-              Runs in your VPC, your sovereign cloud, or fully air-gapped. No data
-              leaves your tenancy.
+              Runs in our managed cloud, your own cloud, or fully air-gapped. Always
+              isolated to you.
             </p>
           </div>
 

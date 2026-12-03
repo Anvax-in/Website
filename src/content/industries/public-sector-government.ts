@@ -5,7 +5,7 @@ export const publicSectorGovernment: Industry = {
   name: 'Public Sector & Government',
   metaDescription: 'Clear policy answers and faster procurement. Anvax gives policy, procurement and service teams answers from your own legislation and systems, inside your own perimeter.',
   hero: {
-    h1: 'Clear Policy Answers. Faster Procurement. Full Accountability.',
+    h1: 'Clear policy answers. Faster procurement. Full accountability.',
     lede: 'Give policy, procurement and service teams an AI assistant that works on your own legislation, frameworks and case files, so citizens get answers sooner and every decision is accountable.',
     chat: {
       workspace: 'Policy workspace',
@@ -20,17 +20,6 @@ export const publicSectorGovernment: Industry = {
       ],
       tags: [{ t: '1 applicant detail redacted', tone: 'ink' }, { t: 'Logged · entry 2,047,118', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · State government department',
-    title: 'How a government department cut procurement approval time by 38%.',
-    challenge: 'Procurement officers manually cross-referenced frameworks, delegated authority registers and past approvals for every contract above threshold.',
-    result: 'Officers now start from a sourced recommendation and spend their time on the judgement call.',
-    stats: [
-      { figure: '38%', label: 'faster procurement approvals' },
-      { figure: '6 hrs', label: 'saved per officer, every week' },
-      { figure: '87%', label: 'of staff use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for public sector & government',
   benefitsTitle: 'Do more with the records your department already has.',
@@ -118,10 +107,6 @@ export const publicSectorGovernment: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'We used to cross-reference three systems to approve one contract. Now the answer arrives with the clause next to it, and procurement moves the same week.',
-    role: 'Director of Procurement · State government department',
-  },
   securityNote: 'Applicant names, case numbers and other identifying details are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help procurement teams approve contracts faster?', a: 'Anvax checks each submission against the procurement framework and delegated authority register, and drafts a recommendation with every reference linked to its source. Officers review a complete picture instead of cross-referencing systems manually.' },
@@ -129,7 +114,7 @@ export const publicSectorGovernment: Industry = {
     { q: 'Can Anvax connect to our case management and procurement systems?', a: 'Yes. Anvax connects to case management, procurement, finance and document systems. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we know the answers are accurate?', a: 'Every answer shows the documents it came from. Your team can open the source in one click and check it before acting.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your sovereign cloud. Departments with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most departments start with one team and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most departments start with one team and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your department.', body: 'We will walk you through policy, procurement and case workflows on sample government data in 30 minutes.' },
 }

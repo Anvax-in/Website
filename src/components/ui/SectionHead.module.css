@@ -10,9 +10,9 @@
 .title {
   font-family: var(--font-heading);
   font-weight: var(--font-heading-weight);
-  font-size: 32px;
-  line-height: 42px;
-  letter-spacing: -0.015em;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.022em;
   color: var(--ink-900);
   max-width: 32ch;
   margin: 0;
@@ -23,15 +23,20 @@
 .right { text-align: left; width: 100%; }
 .lede {
   font-family: var(--font-sans);
-  font-size: 15.5px;
-  line-height: 26px;
+  font-size: 17px;
+  line-height: 28px;
   color: var(--ink-500);
   max-width: 60ch;
   text-wrap: pretty;
   text-align: left;
 }
 .dark .lede { color: rgba(255,255,255,0.72); }
+.center { align-items: center; text-align: center; }
+.center .left { align-items: center; }
+.center .title { text-align: center; margin: 0 auto; }
+.center .right { text-align: center; }
+.center .lede { text-align: center; margin: 0 auto; }
 @media (max-width: 960px) {
   .head { gap: 10px; }
-  .title { font-size: 26px; line-height: 33px; }
+
 }

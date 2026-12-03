@@ -3,9 +3,9 @@ import styles from './CloudRulesSection.module.css'
 
 const tiers = [
   {
-    kicker: 'Fastest to deploy',
-    title: 'Shared cloud',
-    body: 'Fully managed by Anvax in your region, data isolated to your environment.',
+    kicker: 'Anvax runs it for you',
+    title: 'Managed cloud',
+    body: 'A dedicated environment, isolated to you, in the region you choose.',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z" />
@@ -13,8 +13,8 @@ const tiers = [
     ),
   },
   {
-    kicker: 'Your cloud. Your control.',
-    title: 'Sovereign / private cloud',
+    kicker: 'You hold the keys',
+    title: 'Your cloud or sovereign',
     body: 'Deployed into your own AWS, Azure or GCP, or an approved sovereign provider.',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -23,8 +23,8 @@ const tiers = [
     ),
   },
   {
-    kicker: 'Runs entirely inside your facility',
-    title: 'On-prem / air-gapped',
+    kicker: 'Nothing leaves the building',
+    title: 'On-prem or air-gapped',
     body: 'Runs entirely inside your facility, with no dependency on Anvax-hosted services.',
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -33,21 +33,6 @@ const tiers = [
     ),
   },
 ]
-
-const bullets = [
-  'Permissions inherited from every source.',
-  'PII redacted before any model sees it.',
-  'Policy guardrails on every answer.',
-  'Every query logged.',
-]
-
-function Tick() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--positive)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  )
-}
 
 export default function CloudRulesSection() {
   return (
@@ -71,15 +56,6 @@ export default function CloudRulesSection() {
             </div>
           ))}
         </div>
-
-        <ul className={styles.bullets}>
-          {bullets.map((b) => (
-            <li key={b}>
-              <Tick />
-              {b}
-            </li>
-          ))}
-        </ul>
 
         <div className={styles.badges}>
           <ComplianceBadgeWall oneLine />

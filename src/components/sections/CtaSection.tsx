@@ -15,7 +15,7 @@ interface CtaSectionProps {
 
 export default function CtaSection({
   title = 'Give your AI the context it\'s missing.',
-  body = 'We will walk through your corpus, in your tenancy, with the audit trail switched on. Twenty minutes.',
+  body = 'We will walk through your own documents, in your tenancy, with the audit trail switched on. Twenty minutes.',
   primary = { label: 'Book a 20-minute walkthrough', href: '/contact' },
   secondary = { label: 'Request the security pack', href: '/security' },
 }: CtaSectionProps) {

@@ -10,7 +10,7 @@ import styles from './PlatformDiagram.module.css'
 const LOGO = (f: string) => `/assets/logos/${f}`
 
 const surfaces = [
-  { name: 'Anvax Workspace', desc: 'Search and chat for every team.', color: 'var(--blue-600)', tint: 'var(--blue-100)', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3' },
+  { name: 'Anvax Assistant', desc: 'Cited answers for every team.', color: 'var(--blue-600)', tint: 'var(--blue-100)', icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' },
   { name: 'Anvax Agents', desc: 'Agents that get work done.', color: 'var(--violet-600)', tint: 'var(--violet-100)', icon: 'M12 8V4H8M4 8h16v12H4zM2 14h2M20 14h2M15 13v2M9 13v2' },
   {
     name: 'Anvax MCP', desc: 'Your context inside', color: 'var(--sage-600)', tint: 'var(--sage-100)', icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
@@ -145,7 +145,7 @@ export default function PlatformDiagram({ showHead = true }: { showHead?: boolea
         {showHead && (
         <div className={styles.head}>
           <p className={styles.eyebrow}>The Anvax platform</p>
-          <h2 id="platform-heading" className={styles.h2}>Context that understands your business</h2>
+          <h2 id="platform-heading" className={styles.h2}>One context layer under every AI tool.</h2>
           <p className={styles.lede}>
             Your knowledge is spread across dozens of systems, and every AI tool sees a different slice of it. Anvax
             connects it once, inside your cloud, so every tool gets the same right answer.
@@ -157,7 +157,7 @@ export default function PlatformDiagram({ showHead = true }: { showHead?: boolea
           ref={rootRef}
           className={`${styles.diagram} ${live ? styles.live : ''}`}
           role="img"
-          aria-label="Anvax architecture. Anvax Workspace, Anvax Agents and Anvax MCP sit on the Anvax context layer: Anvax Knowledge, Anvax Intelligence, which connects people and business context, and Anvax Guard. It connects to more than 80 business systems."
+          aria-label="Anvax architecture. Anvax Assistant, Anvax Agents and Anvax MCP sit on the Anvax context layer: Anvax Knowledge, Anvax Intelligence, which connects people and business context, and Anvax Guard. It connects to 100 business systems."
         >
           {/* Application layer */}
           <div className={styles.surfaces}>
@@ -298,8 +298,8 @@ export default function PlatformDiagram({ showHead = true }: { showHead?: boolea
                   <img src={c.logo} alt={c.name} />
                 </div>
               ))}
-              <div className={`${styles.sysTile} ${styles.sysMore}`} title="80+ connectors">
-                <strong>80+</strong>
+              <div className={`${styles.sysTile} ${styles.sysMore}`} title="100 connectors">
+                <strong>100</strong>
                 <span>connectors</span>
               </div>
             </div>

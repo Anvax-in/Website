@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Button from '@/components/ui/Button'
+import CtaSection from '@/components/sections/CtaSection'
 import SectionHead from '@/components/ui/SectionHead'
 import PlatformDiagram from '@/components/sections/PlatformDiagram'
 import SurfaceRows from '@/components/platform/SurfaceRows'
@@ -41,8 +43,12 @@ export default function Platform() {
             <p className={styles.heroLede}>
               Connect your systems, with their permissions intact. Understand how
               documents, people, customers, and work relate. Serve governed context
-              to Anvax Workspace, Anvax Agents, and any AI tool your teams already use.
+              to Anvax Assistant, Anvax Agents, and any AI tool your teams already use.
             </p>
+            <div className={styles.heroActions}>
+              <Button href="/contact" variant="primary" arrow>Book a demo</Button>
+              <Button href="/connectors" variant="secondary">See connectors</Button>
+            </div>
           </div>
         </div>
       </section>
@@ -67,23 +73,30 @@ export default function Platform() {
           <SectionHead
             eyebrow="Built on the context layer"
             title="Three ways your teams use it."
-            lede="Anvax Workspace, Anvax Agents and Anvax MCP share one context layer, so every answer and every action follows the same rules."
+            lede="Anvax Assistant, Anvax Agents and Anvax MCP share one context layer, so every answer and every action follows the same rules."
           />
           <SurfaceRows />
         </div>
       </section>
 
-      {/* Connectors: a short preview, full list on /integrations */}
+      {/* Connectors: a short preview, full list on /connectors */}
       <section className="section alt" id="connectors">
         <div className="container">
           <SectionHead
             eyebrow="Connectors"
-            title="80 connectors. Pre-connected on day one."
+            title="100 connectors. Pre-connected on day one."
             lede="Documents, messaging, CRM, engineering and data systems, with permissions inherited from each source."
           />
           <ConnectorPreview />
         </div>
       </section>
+
+      <CtaSection
+        title="See the context layer on your own systems."
+        body="Connect one team's systems and ask your real questions. Live in two weeks."
+        primary={{ label: 'Book a demo', href: '/contact' }}
+        secondary={{ label: 'Security and governance', href: '/security' }}
+      />
     </>
   )
 }

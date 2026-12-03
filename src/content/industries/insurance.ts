@@ -5,7 +5,7 @@ export const insurance: Industry = {
   name: 'Insurance',
   metaDescription: 'Settle claims faster and underwrite with confidence. Anvax gives claims, underwriting and service teams answers from your own policies, claims history and guidelines.',
   hero: {
-    h1: 'Settle Claims Faster. Underwrite With Confidence.',
+    h1: 'Settle claims faster. Underwrite with confidence.',
     lede: 'Give claims, underwriting and service teams an AI assistant that works on your policies, claims history and guidelines, so customers get answers sooner and every decision has the right context.',
     chat: {
       workspace: 'Claims workspace',
@@ -20,17 +20,6 @@ export const insurance: Industry = {
       ],
       tags: [{ t: '2 personal details redacted', tone: 'ink' }, { t: 'Logged · entry 5,904,118', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · Property & casualty insurer',
-    title: 'How a P&C insurer cut claims handling time by 40%.',
-    challenge: 'Handlers checked policy wordings, endorsements and claim notes across separate systems for every new claim, and simple claims sat in the queue for days.',
-    result: 'Handlers now see the coverage position and next steps for each claim in seconds, and simple claims close the same week.',
-    stats: [
-      { figure: '40%', label: 'faster claims handling' },
-      { figure: '2×', label: 'more queries resolved on the first call' },
-      { figure: '88%', label: 'of handlers use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for insurance',
   benefitsTitle: 'Do more with everything your teams already know.',
@@ -121,10 +110,6 @@ export const insurance: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'Our handlers used to search three systems to answer one coverage question. Now the answer arrives with the clause next to it, and claims move the same day.',
-    role: 'Head of Claims · Property & casualty insurer',
-  },
   securityNote: 'Policy numbers, health details and personal IDs are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help claims teams handle claims faster?', a: 'Anvax checks each claim against the policy wording, pulls notes, photos and reports into one summary and suggests next steps. Handlers review a complete picture instead of piecing it together from several systems.' },
@@ -132,7 +117,7 @@ export const insurance: Industry = {
     { q: 'Can Anvax connect to our policy admin and claims systems?', a: 'Yes. Anvax connects to policy administration, claims, CRM, document management and collaboration tools. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we know the answers are accurate?', a: 'Every answer shows the documents it came from. Your team can open the source in one click and check it before acting.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your private cloud. Insurers with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most insurers start with one team, usually claims or service, and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most insurers start with one team, usually claims or service, and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your insurance teams.', body: 'We will walk you through claims, underwriting and service workflows on sample insurance data in 30 minutes.' },
 }

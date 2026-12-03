@@ -23,11 +23,17 @@
   max-width: 720px;
 }
 .heroEyebrow {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--slate-400);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--blue-600);
   margin-bottom: 20px;
+}
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
 }
 .heroH1 {
   font-family: var(--font-heading);

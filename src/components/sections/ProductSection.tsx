@@ -17,6 +17,21 @@ function Svg({ d, size = 20 }: { d: string; size?: number }) {
   )
 }
 
+function Check() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--positive)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  )
+}
+
+const BULLETS = [
+  'Permissions inherited from every source.',
+  'PII redacted before any model sees it.',
+  'Policy guardrails on every answer.',
+  'Every query logged.',
+]
+
 const ICON = {
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
   bot: 'M12 8V4H8M4 8h16v12H4zM2 14h2M20 14h2M15 13v2M9 13v2',
@@ -93,11 +108,10 @@ const cards = [
     title: 'Ask',
     icon: ICON.search,
     tone: 'blue',
-    body: 'Search and chat with cited answers, grounded in your own systems.',
+    body: 'Ask in plain language and get cited answers, grounded in your own systems.',
     mock: <AskMock />,
     links: [
-      { label: 'Search', href: '/platform/search' },
-      { label: 'Chat', href: '/platform/chat' },
+      { label: 'Assistant', href: '/platform/assistant' },
     ],
   },
   {
@@ -114,7 +128,7 @@ const cards = [
     tone: 'sage',
     body: 'Your context inside Copilot, ChatGPT and Claude, through MCP.',
     mock: <McpMock />,
-    links: [{ label: 'Integrations', href: '/integrations' }],
+    links: [{ label: 'MCP and connectors', href: '/connectors#ai-tools' }],
   },
 ] as const
 
@@ -125,11 +139,12 @@ export default function ProductSection() {
         <div className={styles.headRow}>
           <div className={styles.head}>
             <div className={styles.eyebrow}>The product</div>
-            <h2 className={styles.h2}>One workspace. Ask, delegate, connect.</h2>
-            <p className={styles.lede}>
-              Not a chatbot bolted onto a wiki. A working surface that reads your
-              systems, answers with citations, and takes action under policy.
-            </p>
+            <h2 className={styles.h2}>One context layer.<br />Ask, delegate, connect.</h2>
+            <ul className={styles.bullets}>
+              {BULLETS.map((b) => (
+                <li key={b}><Check />{b}</li>
+              ))}
+            </ul>
             <Button href="/platform" variant="secondary" arrow className={styles.headBtn}>
               See the product
             </Button>

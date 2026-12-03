@@ -1,1142 +1,374 @@
-/* ── Shared section structure ──
-   Identical in Trust.module.css and Deployment.module.css; kept once here.
-   (.sectionLede picks up Trust's `max-width: 64ch`, which Deployment's tier/
-   diagram headers didn't have — negligible wrap difference, same as every
-   other section lede on this page.) */
-.sectionEyebrow {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--blue-600);
-  margin-bottom: 18px;
-}
-
-.sectionEyebrowDark {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--fg-on-dark-3);
-  margin-bottom: 18px;
-}
-
-.h2 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-heading-weight);
-  font-size: clamp(30px, 3.4vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--ink-900);
-  margin: 0;
-}
-
-.h2Dark {
-  font-family: var(--font-heading);
-  font-weight: var(--font-heading-weight);
-  font-size: clamp(30px, 3.4vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  margin: 0;
-}
-
-.sectionLede {
-  font-size: 17px;
-  line-height: 28px;
-  color: var(--ink-500);
-  margin-top: 20px;
-  max-width: 64ch;
-}
-
-.sectionHead {
-  max-width: 720px;
-  margin-bottom: 56px;
-}
-
-/* ── Hero (Trust's — kept as the one hero for this page) ── */
-.hero {
-  width: 100%;
-  background: var(--ink-950);
-  border-bottom: 1px solid var(--border-on-ink);
-  position: relative;
-  overflow: hidden;
-}
-
-.heroLattice {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border-on-ink) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-on-ink) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(90% 70% at 50% 0%, #000 0%, transparent 75%);
-  pointer-events: none;
-}
-
-.heroInner {
-  padding: 104px 40px 112px;
-  position: relative;
-}
-
-.h1 {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(36px, 4.8vw, 62px);
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  color: var(--paper);
-  max-width: 18ch;
-  margin: 0;
-}
-
-.heroLede {
-  font-size: 18px;
-  line-height: 30px;
-  color: var(--fg-on-dark-2);
-  max-width: 58ch;
-  margin-top: 24px;
-}
-
-.heroActions {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 36px;
-}
-
-.btnPrimary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 15px 26px;
-  background-color: var(--blue-600);
-  background-image: var(--sheen-primary);
-  color: var(--paper);
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1;
-  border: 1px solid transparent;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color var(--dur-base) var(--ease-out);
-}
-
-.btnPrimary:hover {
-  background-color: var(--blue-700);
-}
-
-.btnGhost {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 15px 24px;
-  border: 1px solid var(--border-on-ink);
-  background: transparent;
-  color: var(--fg-on-dark-3);
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background var(--dur-base) var(--ease-out),
-    color var(--dur-base) var(--ease-out);
-}
-
-.btnGhost:hover {
-  background: var(--border-on-ink);
-  color: var(--paper);
-}
-
-/* ── Sticky subnav ── (carried over from Trust.module.css; not referenced by
-   TrustClient's markup today and remains unreferenced here — pre-existing
-   dead CSS, left unchanged rather than pruned) */
-.subnav {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--bone-25);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.subnavInner {
-  padding: 0 40px;
-  display: flex;
-  gap: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.subnavInner::-webkit-scrollbar { display: none; }
-
-.subnavLink {
-  display: inline-block;
-  padding: 14px 18px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-500);
-  text-decoration: none;
-  white-space: nowrap;
-  border-bottom: 2px solid transparent;
-  transition:
-    color var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
-}
-
-.subnavLink:hover {
-  color: var(--ink-900);
-  border-bottom-color: var(--ink-900);
-}
-
-/* ── Glance stats ── */
-.glance {
-  width: 100%;
-  background: var(--bone-100);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.glanceInner {
-  padding: 56px 40px;
-}
-
-.glanceGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-}
-
-.glanceCell {
-  background: var(--paper);
-  padding: 32px 28px;
-}
-
-.glanceStat {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--ink-900);
-  margin-bottom: 10px;
-}
-
-.glanceLabel {
-  font-size: 14px;
-  line-height: 21px;
-  color: var(--ink-500);
-}
-
-/* ── Six controls ── */
-.controls {
-  width: 100%;
-  background: var(--paper);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.controlsInner {
-  padding: 104px 40px;
-}
-
-.sixGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-}
-
-.controlCard {
-  background: var(--paper);
-  padding: 36px 32px;
-  display: flex;
-  flex-direction: column;
-  transition: background var(--dur-base) var(--ease-out);
-}
-
-.controlCard:hover {
-  background: var(--bone-25);
-}
-
-.controlIconWrap {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  flex-shrink: 0;
-}
-
-.controlTitle {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin: 0 0 12px;
-  line-height: 1.3;
-}
-
-.controlBody {
-  font-size: 14.5px;
-  line-height: 23px;
-  color: var(--ink-500);
-  margin: 0;
-}
-
-/* ── Three questions ── */
-.questions {
-  width: 100%;
-  background: var(--bone-100);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.questionsInner {
-  padding: 104px 40px;
-}
-
-.questionsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-}
-
-.questionCard {
-  background: var(--paper);
-  padding: 36px 32px;
-}
-
-.questionRole {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--slate-400);
-  margin: 0 0 12px;
-}
-
-.questionQ {
-  font-family: var(--font-heading);
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink-900);
-  line-height: 1.35;
-  margin: 0 0 16px;
-}
-
-.questionA {
-  font-size: 14.5px;
-  line-height: 23px;
-  color: var(--ink-500);
-  margin: 0;
-}
-
-/* ── Certifications ── */
-.certs {
-  width: 100%;
-  background: var(--paper);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.certsInner {
-  padding: 104px 40px;
-}
-
-/* ── Framework mappings ── (carried over from Trust.module.css; pre-existing
-   dead CSS, not referenced by TrustClient's markup — left unchanged) */
-.mappings {
-  width: 100%;
-  background: var(--bone-100);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.mappingsInner {
-  padding: 104px 40px;
-}
-
-.mappingsTabs {
-  display: flex;
-  gap: 0;
-  border-bottom: 1px solid var(--bone-200);
-  margin-bottom: 32px;
-  flex-wrap: wrap;
-}
-
-.mappingsTab {
-  padding: 11px 18px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--ink-500);
-  background: transparent;
-  border: none;
-  border-bottom: 2px solid transparent;
-  cursor: pointer;
-  transition:
-    color var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
-  margin-bottom: -1px;
-}
-
-.mappingsTab:hover {
-  color: var(--ink-900);
-}
-
-.mappingsTabActive {
-  color: var(--ink-900);
-  border-bottom-color: var(--ink-900);
-}
-
-.mappingsSubtitle {
-  font-size: 15px;
-  line-height: 25px;
-  color: var(--ink-500);
-  margin: 0 0 32px;
-  max-width: 64ch;
-}
-
-.mappingsGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-}
-
-.mappingCard {
-  background: var(--paper);
-  padding: 20px 24px;
-  display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  transition: background var(--dur-base) var(--ease-out);
-}
-
-.mappingCard:hover {
-  background: var(--bone-25);
-}
-
-.mappingRef {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--blue-600);
-  background: var(--blue-50);
-  padding: 3px 8px;
-  border-radius: var(--radius-chip);
-  white-space: nowrap;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.mappingControl {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin: 0 0 5px;
-}
-
-.mappingDetail {
-  font-size: 13.5px;
-  line-height: 21px;
-  color: var(--ink-500);
-  margin: 0;
-}
-
-/* ── Tier cards (Deployment's three deployment tiers) ── */
-.tiers {
-  width: 100%;
-  background: var(--paper);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.tiersInner {
-  padding: 104px 40px;
-}
-
-.tierGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-}
-
-.tierCard {
-  background: var(--paper);
-  padding: 40px 36px;
-  display: flex;
-  flex-direction: column;
-  transition: background var(--dur-base) var(--ease-out);
-}
-
-.tierCard:hover {
-  background: var(--bone-25);
-}
-
-.tierIcon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-500);
-  margin-bottom: 20px;
-}
-
-.tierKicker {
-  font-size: 12.5px;
-  color: var(--slate-400);
-  margin-bottom: 12px;
-}
-
-.h3 {
-  font-family: var(--font-heading);
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ink-900);
-  margin: 0 0 14px;
-}
-
-.tierBody {
-  font-size: 15px;
-  line-height: 25px;
-  color: var(--ink-500);
-  margin: 0 0 24px;
-  flex: 1;
-}
-
-.tierFeatures {
-  list-style: none;
-  margin: 0;
-  padding: 16px 0 0;
+/* Security & governance. Rounded corners are intentional (redesign). */
+
+/* ── Shared ── */
+.anchor { scroll-margin-top: 80px; }
+.band {
   border-top: 1px solid var(--bone-200);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.tierFeature {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-  font-size: 13.5px;
-  line-height: 20px;
-  color: var(--ink-900);
-}
-
-/* ── Same-product diagram (Deployment's) ── */
-.diagram {
-  width: 100%;
-  background: var(--bone-100);
   border-bottom: 1px solid var(--bone-200);
 }
-
-.diagramInner {
-  padding: 104px 40px;
-}
-
-.diagramCard {
-  border: 1px solid var(--bone-200);
-  overflow: hidden;
-}
-
-.diagramTop {
-  background: var(--ink-950);
-  padding: 36px 40px;
-  border-bottom: 1px solid var(--border-on-ink);
-}
-
-.diagramTopLabel {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--fg-on-dark-2);
-  margin-bottom: 24px;
-}
-
-.diagramNodes {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.diagramNode {
-  background: var(--border-on-ink);
-  border: 1px solid #2E3740;
-  padding: 10px 16px;
+.card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.diagramNodeName {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--paper);
-}
-
-.diagramNodeSub {
-  font-size: 11px;
-  color: var(--fg-on-dark-2);
-}
-
-.diagramBottom {
-  background: var(--paper);
-  padding: 28px 40px;
-}
-
-.diagramBottomLabel {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--slate-400);
-  margin-bottom: 18px;
-}
-
-.diagramTiers {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-}
-
-.diagramTierCell {
-  background: var(--bone-25);
-  padding: 18px 20px;
-}
-
-.diagramTierName {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin-bottom: 4px;
-}
-
-.diagramTierNote {
-  font-size: 12.5px;
-  color: var(--slate-400);
-}
-
-/* ── Data residency (condensed from Deployment's jurisdictions grid +
-   residencyTags chip row into one sentence of prose) ── */
-.residency {
-  width: 100%;
-  background: var(--paper);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.residencyInner {
-  padding: 80px 40px;
-  max-width: 720px;
-}
-
-.residencyH2 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-heading-weight);
-  font-size: clamp(26px, 2.8vw, 36px);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--ink-900);
-  margin: 0 0 16px;
-}
-
-.residencyBody {
-  font-size: 16px;
-  line-height: 27px;
-  color: var(--ink-500);
-  margin: 0;
-}
-
-/* ── Defence-in-depth / architecture pipeline (Trust's) ── */
-.defence {
-  width: 100%;
-  background: var(--paper);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.defenceInner {
-  padding: 104px 40px;
-}
-
-.pipelineFlow {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
-  border: 1px solid var(--bone-200);
-  border-bottom: none;
-}
-
-.pipelineStep {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 22px 22px 20px;
-  border: none;
-  background: var(--bone-25);
-  cursor: pointer;
-  text-align: left;
-  transition: background var(--dur-base) var(--ease-out);
-}
-
-.pipelineStep:hover {
-  background: var(--bone-100);
-}
-
-.pipelineStepActive {
-  background: var(--ink-950);
-}
-
-.pipelineStepActive:hover {
-  background: var(--ink-950);
-}
-
-.pipelineStepTitle {
-  font-family: var(--font-heading);
-  font-size: 13.5px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--ink-900);
-}
-
-.pipelineStepActive .pipelineStepTitle {
-  color: var(--paper);
-}
-
-.pipelinePanel {
-  border: 1px solid var(--bone-200);
-  padding: 40px 44px;
-  background: var(--paper);
-}
-
-.pipelinePanelTitle {
-  font-family: var(--font-heading);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin: 0 0 16px;
-}
-
-.pipelinePanelBody {
-  font-size: 15px;
-  line-height: 26px;
-  color: var(--ink-500);
-  max-width: 72ch;
-  margin: 0 0 28px;
-}
-
-.guaranteeBox {
-  display: flex;
   gap: 12px;
-  align-items: flex-start;
-  background: var(--sage-50);
-  border: 1px solid var(--sage-200);
-  padding: 14px 16px;
-}
-
-.guaranteeText {
-  font-size: 14.5px;
-  line-height: 22px;
-  color: var(--ink-900);
-  font-weight: 600;
-  margin: 0;
-}
-
-/* ── AI controls ── */
-.aiControls {
-  width: 100%;
-  background: var(--bone-100);
-  border-bottom: 1px solid var(--bone-200);
-}
-
-.aiControlsInner {
-  padding: 104px 40px;
-}
-
-.aiGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--paper);
   border: 1px solid var(--bone-200);
 }
-
-.aiCard {
-  background: var(--paper);
-  padding: 28px 26px;
-  transition: background var(--dur-base) var(--ease-out);
-}
-
-.aiCard:hover {
-  background: var(--bone-25);
-}
-
-.aiIconWrap {
-  width: 34px;
-  height: 34px;
+.cardTop {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
+  justify-content: space-between;
+  gap: 12px;
 }
-
-.aiTitle {
-  font-family: var(--font-heading);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin: 0 0 10px;
-}
-
-.aiCopy {
-  font-size: 13.5px;
-  line-height: 22px;
-  color: var(--ink-500);
+.cardTitle {
   margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+.body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-500);
+}
+.disc {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.discSm { width: 36px; height: 36px; }
+.blue   { background: var(--blue-50);    color: var(--blue-700); }
+.sage   { background: var(--sage-50);    color: var(--sage-700); }
+.violet { background: var(--violet-100); color: var(--violet-600); }
+.ink    { background: var(--bone-100);   color: var(--ink-900); }
+.check {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sage-50);
+  color: var(--sage-700);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.points {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-900);
 }
 
-/* ── Engineering stats ── */
-.stats {
-  width: 100%;
-  background: var(--ink-950);
-  border-bottom: 1px solid var(--border-on-ink);
+/* ── Hero ── */
+.hero {
+  background: var(--paper);
+  padding: 72px 0 64px;
+  overflow: hidden;
 }
-
-.statsInner {
-  padding: 80px 40px;
-}
-
-.statGrid {
+.heroGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border-on-ink);
-  border: 1px solid var(--border-on-ink);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px;
+  align-items: center;
 }
-
-.statCard {
-  background: var(--ink-950);
-  padding: 32px 28px;
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
-
-.statNum {
+.eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue-600);
+}
+.h1 {
+  margin: 0;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  margin-bottom: 10px;
+  font-size: clamp(38px, 4.2vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink-900);
+  text-wrap: balance;
+}
+.lede {
+  margin: 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-500);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.statLabel {
-  font-size: 13.5px;
-  line-height: 21px;
-  color: var(--fg-on-dark-2);
+/* Rings: sized by one variable so they scale down cleanly. */
+.rings {
+  --size: 560px;
+  position: relative;
+  width: min(var(--size), 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
 }
-
-/* ── FAQ ── */
-.faq {
-  width: 100%;
+.ringOuter,
+.ringMid {
+  position: absolute;
+  border-radius: 50%;
+}
+.ringOuter {
+  inset: 0;
+  background: var(--blue-50);
+  border: 2px dashed var(--blue-200);
+}
+.ringMid {
+  inset: 15.4%;
+  background: var(--sage-50);
+  border: 2px solid var(--sage-200);
+}
+.ringLabel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
   background: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ringLabelOuter {
+  top: 4.6%;
+  border: 1px solid var(--blue-200);
+  color: var(--blue-700);
+}
+.ringLabelMid {
+  top: 19.3%;
+  border: 1px solid var(--sage-200);
+  color: var(--sage-700);
+}
+.core {
+  position: absolute;
+  inset: 33.2%;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--bone-200);
+  box-shadow: var(--shadow-lift);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--ink-900);
+  text-align: center;
+}
+.core strong { font-size: 16px; }
+.core span { font-size: 12.5px; color: var(--ink-500); }
+.ringTag {
+  position: absolute;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+  border: 1px solid var(--bone-200);
+  box-shadow: var(--shadow-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-900);
+  white-space: nowrap;
+}
+.tagA { left: 7%;  top: 44.6%; }
+.tagB { right: 5%; top: 41%; }
+.tagC { left: 12%; bottom: 21%; }
+.tagD { right: 11%; bottom: 19.6%; }
+
+/* ── Pillars ── */
+.pillarBand {
+  padding: 48px 0;
+  background: var(--bone-25);
+  border-top: 1px solid var(--bone-200);
   border-bottom: 1px solid var(--bone-200);
 }
-
-.faqInner {
-  padding: 104px 40px;
+.pillars {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 22px;
+  background: var(--paper);
+  border: 1px solid var(--bone-200);
+  text-decoration: none;
+  transition: border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.pillar:hover {
+  border-color: var(--blue-200);
+  box-shadow: var(--shadow-pop);
+}
+.pillarTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink-900);
+}
+.more {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue-600);
+}
+
+/* ── Perimeter ── */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ── Guard ── */
+.guardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 56px;
   align-items: start;
 }
-
-.faqInner > :last-child {
-  grid-column: span 2;
-  min-width: 0;
-}
-
-@media (max-width: 735px) {
-  .faqInner > :last-child {
-    grid-column: 1 / -1;
-  }
-}
-
-/* ── Downloads ── */
-.downloads {
-  width: 100%;
-  background: var(--bone-100);
+.layers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   border-bottom: 1px solid var(--bone-200);
 }
-
-.downloadsInner {
-  padding: 104px 40px;
-}
-
-.downloadGrid {
+.layer {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--bone-200);
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px 0;
+  border-top: 1px solid var(--bone-200);
+}
+.layerName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.layerName strong {
+  font-size: 16px;
+  color: var(--ink-900);
+}
+.layerBody {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--ink-500);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 48px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--paper);
   border: 1px solid var(--bone-200);
 }
-
-.downloadCard {
-  background: var(--paper);
-  padding: 40px 40px;
-}
-
-.downloadIconWrap {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--blue-600);
-  margin-bottom: 18px;
-}
-
-.downloadTitle {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ink-900);
-  margin: 0 0 10px;
-}
-
-.downloadDesc {
-  font-size: 15px;
-  line-height: 25px;
-  color: var(--ink-500);
-  margin: 0 0 28px;
-}
-
-.downloadForm {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.downloadInput {
-  flex: 1;
-  min-width: 200px;
-  padding: 12px 14px;
-  border: 1px solid var(--bone-250);
-  background: var(--paper);
-  font-size: 14px;
-  color: var(--ink-900);
-  outline: none;
-  transition: border-color var(--dur-base) var(--ease-out);
-}
-
-.downloadInput:focus {
-  border-color: var(--blue-600);
-}
-
-.downloadInput::placeholder {
-  color: var(--slate-400);
-}
-
-.downloadBtn {
-  display: inline-flex;
-  align-items: center;
-  padding: 12px 22px;
-  background-color: var(--blue-600);
-  background-image: var(--sheen-primary);
-  color: var(--paper);
-  font-family: var(--font-heading);
-  font-size: 14px;
-  font-weight: 700;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color var(--dur-base) var(--ease-out);
-}
-
-.downloadBtn:hover {
-  background-color: var(--blue-700);
-}
-
-/* ── CTA (Trust's — Deployment's duplicate CTA band dropped) ── */
-.cta {
-  width: 100%;
-  background: var(--gradient-cta);
-}
-
-.ctaInner {
-  padding: 104px 40px;
-  text-align: center;
-}
-
-.ctaH2 {
-  font-family: var(--font-heading);
-  font-weight: var(--font-heading-weight);
-  font-size: clamp(30px, 3.8vw, 50px);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--paper);
-  max-width: 24ch;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.ctaBody {
-  font-size: 17px;
-  line-height: 28px;
-  color: var(--fg-on-cta);
-  max-width: 52ch;
-  margin: 20px auto 0;
-}
-
-.ctaActions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 36px;
-}
-
-.ctaWhite {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 28px;
-  background: var(--paper);
-  color: var(--ink-950);
-  font-family: var(--font-heading);
-  font-size: 15px;
+.stat strong {
+  font-size: 32px;
   font-weight: 800;
-  line-height: 1;
-  border: 1px solid transparent;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background var(--dur-base) var(--ease-out);
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+.stat span {
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--ink-500);
 }
 
-.ctaWhite:hover {
-  background: var(--bone-100);
+/* ── Governance ── */
+.govCopy {
+  display: flex;
+  flex-direction: column;
+}
+.govCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.ctaOutline {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 24px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: transparent;
-  color: var(--paper);
-  font-family: var(--font-heading);
-  font-size: 15px;
+/* ── Certifications ── */
+.certBand {
+  padding: 96px 0;
+  background: var(--bone-25);
+  border-top: 1px solid var(--bone-200);
+  border-bottom: 1px solid var(--bone-200);
+}
+/* ── Reviewer questions ── */
+.asks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.askWho {
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background var(--dur-base) var(--ease-out),
-    border-color var(--dur-base) var(--ease-out);
+  color: var(--blue-600);
 }
-
-.ctaOutline:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.5);
+.askQ {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink-900);
 }
 
 /* ── Responsive ── */
-@media (max-width: 1100px) {
-  .aiGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+@media (max-width: 1180px) {
+  .heroGrid { grid-template-columns: 1fr; gap: 40px; }
+  .rings { --size: 520px; }
+  .guardGrid { grid-template-columns: 1fr; gap: 8px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
 @media (max-width: 900px) {
-  .glanceGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sixGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .questionsGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .pipelineFlow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .statGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .pillars,
+  .tiers,
+  .asks { grid-template-columns: 1fr; }
+  .layer { grid-template-columns: 1fr; gap: 6px; }
 }
-
-@media (max-width: 760px) {
-  .heroInner,
-  .subnavInner,
-  .glanceInner,
-  .controlsInner,
-  .questionsInner,
-  .certsInner,
-  .mappingsInner,
-  .tiersInner,
-  .diagramInner,
-  .residencyInner,
-  .defenceInner,
-  .aiControlsInner,
-  .statsInner,
-  .faqInner,
-  .downloadsInner,
-  .ctaInner {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .diagramTop,
-  .diagramBottom {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .sixGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .tierGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .diagramTiers {
-    grid-template-columns: 1fr;
-  }
-
-  .downloadGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .aiGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .pipelineFlow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .pipelinePanel {
-    padding: 28px 24px;
-  }
-}
-
-@media (max-width: 600px) {
-  .heroInner { padding-top: 72px; padding-bottom: 80px; }
-  .glanceGrid { grid-template-columns: 1fr; }
-  .statGrid { grid-template-columns: 1fr; }
-  .pipelineFlow { grid-template-columns: 1fr 1fr; }
-  .tiersInner,
-  .diagramInner { padding-top: 72px; padding-bottom: 72px; }
-  .residencyInner { padding-top: 56px; padding-bottom: 56px; }
+@media (max-width: 640px) {
+  .hero { padding: 56px 0 48px; }
+  .lede { font-size: 16.5px; }
+  /* Rings: keep the circles, drop the floating tags. */
+  .rings { --size: 360px; }
+  .ringTag { display: none; }
+  .ringLabel { font-size: 11.5px; padding: 4px 10px; }
+  .core strong { font-size: 14px; }
+  .core span { font-size: 11px; }
+  .govCards { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat { padding: 18px; }
+  .stat strong { font-size: 24px; }
+  .certBand { padding: 64px 0; }
 }

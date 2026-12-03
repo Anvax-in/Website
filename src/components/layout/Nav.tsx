@@ -12,33 +12,27 @@ import styles from './Nav.module.css'
 
 const productMenu = [
   {
-    to: '/platform/search',
-    title: 'Search',
-    body: 'Cited answers across every connected system',
-    icon: 'M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0',
-  },
-  {
-    to: '/platform/chat',
-    title: 'Chat',
-    body: 'Grounded conversation over your own corpus',
+    to: '/platform/assistant',
+    title: 'Assistant',
+    body: 'Cited answers from every connected system',
     icon: 'M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z',
   },
   {
     to: '/platform/agents',
     title: 'Agents',
-    body: 'Actions in your systems, checked against policy',
+    body: 'Recurring work across your systems, with approvals',
     icon: 'M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6',
   },
   {
-    to: '/platform/governance',
-    title: 'Governance',
-    body: 'Redaction, policy, and the full inference trail',
-    icon: 'M12 2 3 6v6c0 5 4 9 9 10 5-1 9-5 9-10V6z',
+    to: '/connectors#ai-tools',
+    title: 'MCP',
+    body: 'Your context inside Copilot, ChatGPT and Claude',
+    icon: 'M16 18l6-6-6-6M8 6l-6 6 6 6',
   },
   {
-    to: '/platform#connectors',
+    to: '/connectors',
     title: 'Connectors',
-    body: 'M365, Slack, Salesforce, Snowflake and more',
+    body: '100 business systems, permissions intact',
     icon: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
   },
 ]
@@ -89,11 +83,8 @@ const industriesMenu = [
 ]
 
 const links = [
-  { to: '/integrations', label: 'Integrations' },
+  { to: '/connectors',   label: 'Connectors' },
   { to: '/security',     label: 'Security' },
-  { to: '/pricing',      label: 'Pricing' },
-  { to: '/blog',         label: 'Blog' },
-  { to: '/company',      label: 'Company' },
 ]
 
 export default function Nav() {
@@ -125,7 +116,7 @@ export default function Nav() {
     <nav className={styles.nav} aria-label="Primary">
       <div className={styles.row}>
         <Link href="/" className={styles.brand} aria-label="Anvax home">
-          <Image src="/anvax-logo.webp" alt="Anvax — governed AI workspace" width={300} height={250} priority className={styles.brandLogo} />
+          <Image src="/anvax-logo.webp" alt="Anvax: the context layer for business AI" width={300} height={250} priority className={styles.brandLogo} />
           <span className={styles.brandName}>Anvax</span>
         </Link>
 

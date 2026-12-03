@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import styles from './SurfaceRows.module.css'
 
-/* Anvax Workspace, Agents and MCP as alternating rows, each with a small product mock.
+/* Anvax Assistant, Agents and MCP as alternating rows, each with a small product mock.
    Mocks are decorative (aria-hidden); the copy beside them carries the meaning. */
 
 const P = {
@@ -58,9 +58,9 @@ function Step({ done, text, meta, approve }: { done?: boolean; text: string; met
   )
 }
 
-function WorkspaceMock() {
+function AssistantMock() {
   return (
-    <Window title="anvax · workspace">
+    <Window title="anvax · assistant">
       <div className={styles.bubble}>Why did dispatch slip last week?</div>
       <div className={styles.answer}>
         <div className={styles.answerHead}>Answer · grounded in 2 sources</div>
@@ -137,15 +137,12 @@ type Row = {
 
 const ROWS: Row[] = [
   {
-    tag: 'Anvax Workspace',
-    title: 'Search and chat with cited answers.',
-    body: 'One place for every team to search across connected systems and ask questions in plain language. Every answer shows the sources it used, so people can check it before they act on it.',
-    points: ['Search across every connected system', 'Citations on every claim', 'Results scoped to what each person can open'],
-    links: [
-      { label: 'See Search', href: '/platform/search' },
-      { label: 'See Chat', href: '/platform/chat' },
-    ],
-    mock: <WorkspaceMock />,
+    tag: 'Anvax Assistant',
+    title: 'Ask anything. Get cited answers.',
+    body: 'Every team asks questions in plain language and gets answers drawn from your connected systems. Every answer shows the sources it used, so people can check it before they act on it.',
+    points: ['Answers from every connected system', 'Citations on every claim', 'Scoped to what each person can open'],
+    links: [{ label: 'See Assistant', href: '/platform/assistant' }],
+    mock: <AssistantMock />,
   },
   {
     tag: 'Anvax Agents',
@@ -160,7 +157,7 @@ const ROWS: Row[] = [
     title: 'Your context inside the AI tools you already use.',
     body: 'Anvax serves the same governed context to Copilot, ChatGPT and Claude, so you do not have to pick one tool.',
     points: ['One integration for every AI tool', 'Same permissions and policy everywhere', 'No data copied into vendor indexes'],
-    links: [{ label: 'See integrations', href: '/integrations' }],
+    links: [{ label: 'See MCP', href: '/connectors#ai-tools' }],
     mock: <McpMock />,
   },
 ]

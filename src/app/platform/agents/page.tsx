@@ -1,217 +1,164 @@
 import type { Metadata } from 'next'
-import styles from '../Capability.module.css'
+import CtaSection from '@/components/sections/CtaSection'
+import Button from '@/components/ui/Button'
+import SectionHead from '@/components/ui/SectionHead'
+import AgentCompare from '@/components/agents/AgentCompare'
+import { CONNECTOR_COUNT } from '@/content/connectors'
+import styles from '@/components/assistant/Assistant.module.css'
+
+/* Same layout as /platform/assistant on purpose: the two product pages are a pair. */
 
 const ogImageUrl = `https://www.anvax.in/api/og?title=${encodeURIComponent('Agents')}&label=${encodeURIComponent('Anvax Platform')}`
+const TITLE = 'Anvax Agents: agents do the work, people approve it'
+const DESC = 'Agents that work across your connected systems on a schedule or trigger, act only within the actions you allow, and wait for a named person to approve every change.'
 
 export const metadata: Metadata = {
-  title: 'Agents | Anvax Platform',
-  description: 'Persistent agents that monitor regulatory feeds, classify new publications, and route to the right team, all inside your perimeter.',
-  openGraph: {
-    title: 'Agents | Anvax Platform',
-    description: 'Your environment, monitored and actioned without manual triage.',
-    url: 'https://www.anvax.in/platform/agents',
-    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Anvax Platform — Agents' }],
-  },
-  twitter: { card: 'summary_large_image', title: 'Agents | Anvax Platform', description: 'Your environment, monitored and actioned without manual triage.', images: [ogImageUrl] },
+  title: TITLE,
+  description: DESC,
+  openGraph: { title: TITLE, description: DESC, url: 'https://www.anvax.in/platform/agents', images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Anvax Agents' }] },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESC, images: [ogImageUrl] },
   alternates: { canonical: 'https://www.anvax.in/platform/agents', languages: { 'x-default': 'https://www.anvax.in/platform/agents', en: 'https://www.anvax.in/platform/agents' } },
 }
 
-const siblings = [
-  { label: 'Search',     href: '/platform/search' },
-  { label: 'Chat',       href: '/platform/chat' },
-  { label: 'Agents',     href: '/platform/agents' },
-  { label: 'Governance', href: '/platform/governance' },
-]
 
-const features = [
-  {
-    title: 'Continuous monitoring',
-    body: 'Agents poll configured feeds and connected sources on a defined interval. When a new circular, guidance, or update is published, they run a delta diff against the previous version, classify the change by topic and impact, and route it to the right workspace.',
-    color: 'var(--blue-600)',
-    icon: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-  },
-  {
-    title: 'Explicit action whitelist',
-    body: 'Agents can only execute actions you have explicitly enabled: Slack alert, task creation, workflow trigger, email dispatch. Nothing outside the whitelist executes, enforced at the platform layer, not by the model\'s instruction-following.',
-    color: 'var(--sage-600)',
-    icon: 'M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zM7 11V7a5 5 0 0 1 10 0v4',
-  },
-  {
-    title: 'Persistent tenant memory',
-    body: 'Tenant-scoped memory with configurable TTL. The agent builds an understanding of your environment over time: what your team monitors, what has been acted on, what is pending. Memory stays inside your perimeter.',
-    color: 'var(--ink-900)',
-    icon: 'M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6',
-  },
-]
+const ICON = {
+  bot: 'M12 8V4H8M4 8h16v12H4zM2 14h2M20 14h2M15 13v2M9 13v2',
+  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3',
+  gate: 'M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11',
+  list: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
+  lock: 'M19 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zM7 11V7a5 5 0 0 1 10 0v4',
+  link: 'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
+  gauge: 'M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6',
+  x: 'M18 6 6 18M6 6l12 12',
+}
+function Svg({ d, size = 22, stroke = 2 }: { d: string; size?: number; stroke?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  )
+}
 
-const governed = [
-  {
-    label: 'Action log',
-    body: '<strong>Every agent action is logged:</strong> trigger event, action taken, parameters, outcome. The trail is append-only and available for compliance review.',
-  },
-  {
-    label: 'Spend control',
-    body: '<strong>Token budget enforced with a hard limit.</strong> Anomalous usage patterns trigger an alert before they become an incident. No runaway spend.',
-  },
-  {
-    label: 'Human gate',
-    body: '<strong>High-risk actions require explicit human approval</strong> before execution. The approval and the approver are recorded in the audit trail.',
-  },
+const WORK_LOGOS = ['salesforce', 'servicenow', 'jira', 'zendesk', 'netsuite', 'okta', 'slack', 'microsoft-teams', 'sharepoint', 'microsoft-outlook']
+
+const GUARDRAILS = [
+  { title: 'Only the actions you allow', body: 'Each agent gets an explicit list of actions, such as create a task or post an alert. Nothing outside it can run, and that is enforced by the platform, not by the model.', icon: ICON.list, tone: 'blue' },
+  { title: 'Writes wait for a person', body: 'Changes to your systems are off by default. When enabled, each one waits for a named approver, and the approval is recorded.', icon: ICON.gate, tone: 'violet' },
+  { title: 'Same permissions as people', body: 'An agent reads only what its owner is allowed to open, checked at the source on every step.', icon: ICON.lock, tone: 'sage' },
+  { title: 'Every step on record', body: 'Trigger, reads, proposal, approval and outcome, all in the hash-chained audit trail. Spend has hard limits per agent.', icon: ICON.link, tone: 'ink' },
+] as const
+
+const STARTS = [
+  { file: 'salesforce.svg', name: 'Salesforce' },
+  { file: 'servicenow.svg', name: 'ServiceNow' },
+  { file: 'jira.svg', name: 'Jira' },
+  { file: 'zendesk.svg', name: 'Zendesk' },
+  { file: 'slack.svg', name: 'Slack' },
 ]
 
 export default function AgentsPage() {
   return (
     <>
+      {/* ── Hero: headline, then team tabs that swap an unsupervised agent vs an Anvax agent ── */}
       <section className={styles.hero}>
-        <div className={styles.heroLattice} aria-hidden="true" />
-        <div className={styles.heroInner}>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <div className={styles.eyebrow}>Platform · Agents</div>
-              <h1 className={styles.h1}>Your environment, monitored and actioned.</h1>
-              <p className={styles.heroLede}>
-                Persistent agents watch your feeds and connected sources. When something
-                changes, they classify, summarise, and route to the right team before
-                anyone opens their inbox.
-              </p>
-              <div className={styles.heroActions}>
-                <a href="/contact" className={styles.btnPrimary}>Get early access →</a>
-                <a href="/platform" className={styles.btnGhost}>All capabilities</a>
-              </div>
+        <div className="container">
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Anvax Agents</p>
+            <h1 className={styles.h1}>Agents do the work. People approve it.</h1>
+            <p className={styles.lede}>
+              Anvax Agents work across your systems on a schedule or a trigger, using only what they are allowed to
+              open. When it is time to change something, they propose it and wait for a named person to approve.
+            </p>
+            <div className={styles.actions}>
+              <Button href="/contact" variant="primary" arrow>Book a demo</Button>
+              <Button href="/platform/assistant" variant="secondary">See Assistant</Button>
             </div>
+          </div>
+          <AgentCompare />
+        </div>
+      </section>
 
-            <div className={styles.heroMockWrap} aria-hidden="true">
-              <div className={styles.hmPanel}>
-                <div className={styles.hm2Header}>
-                  <span className={styles.hm2HeaderLabel}>Agents · run 4417</span>
-                  <span className={styles.hmBarBadge}>
-                    <span className={styles.hmBarBadgeDot} />Governed
-                  </span>
-                </div>
-                <div className={styles.hm2AgentBody}>
-                  {/* Agent header */}
-                  <div className={styles.hm2AgentHeader}>
-                    <span className={styles.hm2AgentTitle}>Quarterly access review</span>
-                    <span className={styles.hm2AgentRunBadge}>
-                      <span className={styles.hm2AgentRunDot} />Running
-                    </span>
-                  </div>
 
-                  {/* Run steps */}
-                  <div className={styles.hm2RunCard}>
-                    <div className={styles.hm2StepRow}>
-                      <div className={`${styles.hm2StepRowIcon} ${styles.hm2StepRowIconDone}`}>✓</div>
-                      <div>
-                        <div className={styles.hm2StepRowLabel}>Fetched 847 user records</div>
-                        <div className={styles.hm2StepRowMeta}>IAM connector</div>
-                      </div>
-                    </div>
-                    <div className={styles.hm2StepRow}>
-                      <div className={`${styles.hm2StepRowIcon} ${styles.hm2StepRowIconDone}`}>✓</div>
-                      <div>
-                        <div className={styles.hm2StepRowLabel}>Flagged 12 dormant accounts</div>
-                        <div className={styles.hm2StepRowMeta}>&gt;90 day threshold</div>
-                      </div>
-                    </div>
-                    <div className={styles.hm2StepRow}>
-                      <div className={`${styles.hm2StepRowIcon} ${styles.hm2StepRowIconDone}`}>✓</div>
-                      <div>
-                        <div className={styles.hm2StepRowLabel}>Drafted revocation requests</div>
-                        <div className={styles.hm2StepRowMeta}>12 pending</div>
-                      </div>
-                    </div>
-                    <div className={styles.hm2StepRow}>
-                      <div className={`${styles.hm2StepRowIcon} ${styles.hm2StepRowIconPending}`}>…</div>
-                      <div>
-                        <div className={styles.hm2StepRowLabel}>Awaiting human approval</div>
-                        <div className={styles.hm2StepRowMeta}>0 / 12 approved</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Approval queue */}
-                  <div className={styles.hm2ApproveList}>
-                    <div className={styles.hm2ApproveItem}>
-                      <div>
-                        <div>admin@firm.com</div>
-                        <div className={styles.hm2ApproveMeta}>dormant 107 d</div>
-                      </div>
-                      <div className={styles.hm2ApproveBtns}>
-                        <span className={styles.hm2ApproveBtn}>Approve</span>
-                        <span className={styles.hm2ApproveBtn}>Review</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+      {/* ── How it works ── */}
+      <section className="section" id="how-it-works">
+        <div className="container">
+          <SectionHead
+            center
+            eyebrow="How it works"
+            title="A trigger. The work. Your approval."
+            lede="Agents run on the context layer: Knowledge to find what they need, Intelligence to understand it, Guard to keep every step within the rules."
+          />
+          <div className={styles.steps}>
+            <div className={styles.card}>
+              <span className={`${styles.disc} ${styles.blue}`}><Svg d={ICON.clock} /></span>
+              <h3 className={styles.cardTitle}>1 · Something starts it</h3>
+              <p className={styles.body}>A schedule, or an event such as a new ticket, a new invoice or a change in a record.</p>
+            </div>
+            <div className={styles.card}>
+              <span className={`${styles.disc} ${styles.sage}`}><Svg d={ICON.search} /></span>
+              <h3 className={styles.cardTitle}>2 · It works across {CONNECTOR_COUNT} systems</h3>
+              <div className={styles.logoRow} aria-hidden="true">
+                {WORK_LOGOS.map((k) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={k} src={`/assets/logos/${k}.svg`} alt="" width={24} height={24} />
+                ))}
               </div>
+              <p className={styles.body}>Reading, matching and drafting, with permissions checked at the source on every step.</p>
+            </div>
+            <div className={styles.card}>
+              <span className={`${styles.disc} ${styles.violet}`}><Svg d={ICON.gate} /></span>
+              <h3 className={styles.cardTitle}>3 · A person approves the change</h3>
+              <p className={styles.body}>The agent proposes; a named approver says yes or no. Either way, it is on the record.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <nav className={styles.siblingNav} aria-label="Platform capabilities">
-        <div className={styles.siblingNavInner}>
-          {siblings.map(s => (
-            <a
-              key={s.href}
-              href={s.href}
-              className={`${styles.siblingLink} ${s.href === '/platform/agents' ? styles.siblingLinkActive : ''}`}
-            >
-              {s.label}
-            </a>
-          ))}
-        </div>
-      </nav>
-
-      <section className={styles.features}>
-        <div className={styles.featuresInner}>
-          <div className={styles.sectionHead}>
-            <div className={styles.sectionEyebrow}>How it works</div>
-            <h2 className={styles.h2}>Agents that act within boundaries you define.</h2>
-          </div>
-          <div className={styles.featGrid}>
-            {features.map(f => (
-              <div key={f.title} className={styles.featCard}>
-                <div className={styles.featIconWrap}>
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={f.color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={f.icon} />
-                  </svg>
+      {/* ── Guardrails ── */}
+      <section className={`section alt ${styles.band}`} id="guardrails">
+        <div className="container">
+          <div className={styles.trustGrid}>
+            <SectionHead
+              eyebrow="Agents you can trust"
+              title="Useful on day one. Never out of bounds."
+              lede="Every agent runs inside the same Anvax Guard layers as the Assistant."
+            />
+            <div className={styles.trustCards}>
+              {GUARDRAILS.map((g) => (
+                <div key={g.title} className={styles.card}>
+                  <span className={`${styles.disc} ${styles[g.tone]}`}><Svg d={g.icon} /></span>
+                  <h3 className={styles.cardTitle}>{g.title}</h3>
+                  <p className={styles.body}>{g.body}</p>
                 </div>
-                <h3 className={styles.featTitle}>{f.title}</h3>
-                <p className={styles.featBody}>{f.body}</p>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+          <div className={styles.toolStrip}>
+            <div>
+              <strong>Agents work in the systems you already run.</strong>
+              <span>No new tools to adopt. Agents read and propose changes where the work already lives.</span>
+            </div>
+            <ul className={styles.tools}>
+              {STARTS.map((t) => (
+                <li key={t.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`/assets/logos/${t.file}`} alt="" width={20} height={20} />
+                  {t.name}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className={styles.governed}>
-        <div className={styles.governedInner}>
-          <div className={styles.governedEyebrow}>Governance</div>
-          <h2 className={styles.governedH2}>Every agent action is accountable.</h2>
-          <div className={styles.governedGrid}>
-            {governed.map(g => (
-              <div key={g.label} className={styles.governedItem}>
-                <p className={styles.governedLabel}>{g.label}</p>
-                <p className={styles.governedBody} dangerouslySetInnerHTML={{ __html: g.body }} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.cta}>
-        <div className={styles.ctaInner}>
-          <div>
-            <h2 className={styles.ctaH2}>Join the early-access list for Agents.</h2>
-            <p className={styles.ctaBody}>We are onboarding design partners now. Tell us which feeds and workflows you want automated.</p>
-          </div>
-          <div className={styles.ctaActions}>
-            <a href="/contact" className={styles.ctaWhite}>Get early access →</a>
-            <a href="/platform" className={styles.ctaOutline}>All capabilities</a>
-          </div>
-        </div>
-      </section>
+      {/* ── CTA (blue gradient, shared with the other capability pages) ── */}
+      <CtaSection
+        title="See Agents run on your own workflows."
+        body="Pick one workflow. We will have an agent running on it, with your approvals, in two weeks."
+        primary={{ label: 'Book a demo', href: '/contact' }}
+        secondary={{ label: 'See Assistant', href: '/platform/assistant' }}
+      />
     </>
   )
 }

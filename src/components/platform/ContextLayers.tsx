@@ -22,7 +22,7 @@ const LAYERS = [
     tagline: 'Your rules, on every answer.',
     body: 'Sits between every user, every model and every piece of data, so the same rules apply to every answer and every action.',
     items: ['Threat detection', 'PII redaction', 'Policy guardrails', 'Audit trail'],
-    link: { label: 'See governance', href: '/platform/governance' },
+    link: { label: 'See governance', href: '/security#governance' },
   },
   {
     key: 'intelligence' as const,

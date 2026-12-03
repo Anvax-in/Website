@@ -5,7 +5,7 @@ export const financialServices: Industry = {
   name: 'Financial Services',
   metaDescription: 'Turn financial complexity into clarity. Anvax gives credit, compliance and relationship teams answers from your own documents and systems, inside your own perimeter.',
   hero: {
-    h1: 'Turn Financial Complexity Into Clarity',
+    h1: 'Turn financial complexity into clarity.',
     lede: "Give credit, compliance and relationship teams an AI assistant that works on your bank's own documents and systems, so they find answers in seconds and spend their time where it counts.",
     chat: {
       workspace: 'Credit workspace',
@@ -20,17 +20,6 @@ export const financialServices: Industry = {
       ],
       tags: [{ t: '4 account numbers redacted', tone: 'ink' }, { t: 'Logged · entry 8,201,377', tone: 'sage' }],
     },
-  },
-  story: {
-    label: 'Customer story · Regional commercial bank',
-    title: 'How a regional bank halved the time to a credit decision.',
-    challenge: 'Analysts spent most of every application gathering financials, past approvals and policy references from six different systems before they could write a word.',
-    result: 'Every analyst now starts from a complete, sourced draft and spends their time on the judgement call.',
-    stats: [
-      { figure: '52%', label: 'faster credit memos' },
-      { figure: '9 hrs', label: 'saved per analyst, every week' },
-      { figure: '94%', label: 'of analysts use it every week' },
-    ],
   },
   benefitsEyebrow: 'AI for banking',
   benefitsTitle: 'Do more with the knowledge your bank already has.',
@@ -116,10 +105,6 @@ export const financialServices: Industry = {
       },
     },
   ],
-  quote: {
-    text: 'We used to spend days pulling a credit file together. Now our analysts start from a complete draft and spend their time on the decision itself.',
-    role: 'Head of Credit · Commercial bank',
-  },
   securityNote: 'Account numbers and personal IDs are removed before any AI model sees them.',
   faqs: [
     { q: 'How does Anvax help credit teams prepare credit memos faster?', a: 'Anvax pulls the financials, bureau reports, past approvals and policy references for an application into your credit memo template. Analysts start from a complete draft where every figure links back to its source, then review and refine it instead of building it from scratch.' },
@@ -127,7 +112,7 @@ export const financialServices: Industry = {
     { q: 'Can Anvax connect to our core banking, loan origination and CRM systems?', a: 'Yes. Anvax connects to core banking, loan origination, CRM, document management and collaboration tools. Existing permissions carry over, so people only see what they are already allowed to see.' },
     { q: 'How do we know the answers are accurate?', a: 'Every answer shows the documents it came from. Your team can open the source in one click and check it before acting.' },
     { q: 'Where does Anvax run?', a: 'On your own servers or in your private cloud. Banks with stricter requirements can run it fully disconnected from the internet.' },
-    { q: 'How quickly can we get started?', a: 'Most banks start with one team and two or three workflows, and are up and running within a few weeks. From there it is easy to add more teams.' },
+    { q: 'How quickly can we get started?', a: 'Most banks start with one team and two or three workflows, and are live in two weeks. From there it is easy to add more teams.' },
   ],
   cta: { title: 'See Anvax in action for your bank.', body: 'We will walk you through credit, KYC and client workflows on sample banking data in 30 minutes.' },
 }

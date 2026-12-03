@@ -1,7 +1,7 @@
 import Button from '@/components/ui/Button'
 import styles from './ConnectorPreview.module.css'
 
-/* A short taste of the catalog; the full list lives on /integrations. */
+/* A short taste of the catalog; the full list lives on /connectors. */
 const FEATURED = [
   ['Google Drive', 'google-drive'], ['SharePoint', 'sharepoint-icon'], ['Confluence', 'confluence-icon'], ['Notion', 'notion'],
   ['Slack', 'slack'], ['Microsoft Teams', 'microsoft-teams'], ['Gmail', 'gmail'], ['Salesforce', 'salesforce'],
@@ -21,7 +21,7 @@ export default function ConnectorPreview() {
         ))}
       </ul>
       <div className={styles.cta}>
-        <Button href="/integrations" variant="primary" arrow>
+        <Button href="/connectors" variant="primary" arrow>
           See all connectors
         </Button>
       </div>

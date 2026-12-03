@@ -63,12 +63,12 @@ export const chatgptEnterprise: CompareContent = {
   competitorLogo: { kind: 'image', src: '/compare/chatgpt-logo.png', alt: 'ChatGPT Enterprise' },
   atAGlanceTitle: 'Built for different buyers.',
   atAGlanceAnvax: [
-    { text: 'Runs on-premises, in your VPC or air-gapped', ok: true },
-    { text: 'Data never leaves your perimeter', ok: true },
+    { text: 'Managed cloud, your cloud, on-premises or air-gapped', ok: true },
+    { text: 'Always isolated to you, in your region', ok: true },
     { text: 'Open-weight and any-provider models', ok: true },
     { text: 'Redaction and audit in the data path', ok: true },
     { text: 'Platform pricing, not per seat', ok: true },
-    { text: 'Permission-aware search across your systems', ok: true },
+    { text: 'Cited answers across 100 connected systems', ok: true },
   ],
   atAGlanceCompetitor: [
     { text: 'OpenAI’s cloud only', ok: false },
@@ -120,7 +120,7 @@ export const chatgptEnterprise: CompareContent = {
     },
     {
       q: 'How long does it take to move to Anvax?',
-      a: 'Most teams start with one department and two or three workflows, and are live within a few weeks.',
+      a: 'Most teams start with one department and two or three workflows, and are live in two weeks.',
     },
   ],
   ctaTitle: 'See Anvax run inside your own perimeter.',

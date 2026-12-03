@@ -171,3 +171,14 @@
   .ctaInner { padding-top: 72px; padding-bottom: 72px; }
   .secGrid > :last-child { grid-column: 1; }
 }
+
+/* Redesign: rounded corners, matching the product pages. */
+.story { border-radius: 24px; overflow: hidden; }
+.benefit { border-radius: 22px; }
+.iconSquare, .iconSquareDark { border-radius: 12px; }
+.panel { border-radius: 24px; }
+
+/* FAQ head: same pattern as the homepage FAQ */
+.faqMore { margin-top: 16px; font-size: 15px; color: var(--ink-500); }
+.faqMore a { font-weight: 700; color: var(--blue-600); text-decoration: none; }
+.faqMore a:hover { color: var(--blue-700); }

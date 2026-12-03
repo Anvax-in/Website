@@ -152,7 +152,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Can we start with a pilot before committing?',
-    a: 'Yes. Most organisations start with one department and two or three workflows, are live within a few weeks, then roll out to everyone on the same contract.',
+    a: 'Yes. Most organisations start with one department and two or three workflows, are live in two weeks, then roll out to everyone on the same contract.',
   },
   {
     q: 'Is the fee the same for on-premises and private cloud?',

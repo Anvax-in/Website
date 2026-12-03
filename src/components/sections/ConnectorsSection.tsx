@@ -2,35 +2,21 @@
 
 import { useState } from 'react'
 import Button from '@/components/ui/Button'
+import { CONNECTOR_COUNT, connectors } from '@/content/connectors'
 import styles from './ConnectorsSection.module.css'
 
-const TOTAL = 80
+const TOTAL = CONNECTOR_COUNT
 
-const CATEGORIES = ['All', 'Documents', 'Communication', 'CRM and support', 'Engineering', 'Data'] as const
-type Category = (typeof CATEGORIES)[number]
-
-const CONNECTORS: { name: string; logo: string; cat: Exclude<Category, 'All'> }[] = [
-  { name: 'Google Drive',    logo: 'google-drive',    cat: 'Documents' },
-  { name: 'SharePoint',      logo: 'sharepoint',      cat: 'Documents' },
-  { name: 'Confluence',      logo: 'confluence',      cat: 'Documents' },
-  { name: 'Notion',          logo: 'notion',          cat: 'Documents' },
-  { name: 'Box',             logo: 'box',             cat: 'Documents' },
-  { name: 'Dropbox',         logo: 'dropbox',         cat: 'Documents' },
-  { name: 'Slack',           logo: 'slack',           cat: 'Communication' },
-  { name: 'Microsoft Teams', logo: 'microsoft-teams', cat: 'Communication' },
-  { name: 'Gmail',           logo: 'gmail',           cat: 'Communication' },
-  { name: 'Salesforce',      logo: 'salesforce',      cat: 'CRM and support' },
-  { name: 'HubSpot',         logo: 'hubspot',         cat: 'CRM and support' },
-  { name: 'Zendesk',         logo: 'zendesk',         cat: 'CRM and support' },
-  { name: 'Freshdesk',       logo: 'freshdesk',       cat: 'CRM and support' },
-  { name: 'Jira',            logo: 'jira',            cat: 'Engineering' },
-  { name: 'GitHub',          logo: 'github',          cat: 'Engineering' },
-  { name: 'GitLab',          logo: 'gitlab',          cat: 'Engineering' },
-  { name: 'Linear',          logo: 'linear',          cat: 'Engineering' },
-  { name: 'Asana',           logo: 'asana',           cat: 'Engineering' },
-  { name: 'Snowflake',       logo: 'snowflake',       cat: 'Data' },
-  { name: 'Amazon S3',       logo: 'aws-s3',          cat: 'Data' },
-]
+/* Short tab labels for the homepage; the full catalog and its filter live on /connectors. */
+const TABS = [
+  { label: 'All', cat: null },
+  { label: 'Documents', cat: 'Documents and knowledge' },
+  { label: 'Conversations', cat: 'Conversations' },
+  { label: 'Customers', cat: 'Customers and support' },
+  { label: 'Engineering', cat: 'Projects and engineering' },
+  { label: 'Data', cat: 'Data and storage' },
+] as const
+type Tab = (typeof TABS)[number]['label']
 
 const POINTS = [
   'Permissions synced at the source',
@@ -47,8 +33,9 @@ function Check() {
 }
 
 export default function ConnectorsSection() {
-  const [cat, setCat] = useState<Category>('All')
-  const shown = cat === 'All' ? CONNECTORS.slice(0, 14) : CONNECTORS.filter((c) => c.cat === cat)
+  const [cat, setCat] = useState<Tab>('All')
+  const tab = TABS.find((t) => t.label === cat)!
+  const shown = (tab.cat ? connectors.filter((c) => c.category === tab.cat) : connectors).slice(0, 14)
   const rest = TOTAL - shown.length
 
   return (
@@ -66,23 +53,23 @@ export default function ConnectorsSection() {
               <li key={p}><Check />{p}</li>
             ))}
           </ul>
-          <Button href="/integrations" variant="primary" arrow className={styles.cta}>
+          <Button href="/connectors" variant="primary" arrow className={styles.cta}>
             Browse all {TOTAL} connectors
           </Button>
         </div>
 
         <div className={styles.browser}>
           <div className={styles.tabs} role="tablist" aria-label="Connector categories">
-            {CATEGORIES.map((c) => (
+            {TABS.map(({ label }) => (
               <button
-                key={c}
+                key={label}
                 type="button"
                 role="tab"
-                aria-selected={cat === c}
-                className={`${styles.tab} ${cat === c ? styles.tabOn : ''}`}
-                onClick={() => setCat(c)}
+                aria-selected={cat === label}
+                className={`${styles.tab} ${cat === label ? styles.tabOn : ''}`}
+                onClick={() => setCat(label)}
               >
-                {c}
+                {label}
               </button>
             ))}
           </div>
@@ -91,12 +78,12 @@ export default function ConnectorsSection() {
             {shown.map(({ name, logo }) => (
               <li key={name} className={styles.tile}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/assets/logos/${logo}.svg`} alt="" width={34} height={34} className={styles.logo} />
+                <img src={logo} alt="" width={34} height={34} className={styles.logo} />
                 <span className={styles.tileName}>{name}</span>
               </li>
             ))}
             <li>
-              <a href="/integrations" className={`${styles.tile} ${styles.more}`}>
+              <a href="/connectors" className={`${styles.tile} ${styles.more}`}>
                 <span className={styles.moreNum}>{rest}</span>
                 <span className={styles.moreLabel}>more connectors</span>
               </a>

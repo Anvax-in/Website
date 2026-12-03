@@ -169,7 +169,7 @@
   --radius-sm:     8px;
   --radius-md:     12px;
   --radius-lg:     18px;
-  --radius-button: 0px;
+  --radius-button: var(--radius-pill);  /* every button is a pill, site-wide */
   --radius-chip:   4px;   /* inline mono chip only */
   --radius-pill:   999px;
 

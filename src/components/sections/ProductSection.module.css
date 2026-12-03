@@ -43,11 +43,22 @@
   margin: 0;
 }
 
-.lede {
-  font-size: 17px;
-  line-height: 28px;
-  color: var(--ink-500);
-  margin-top: 20px;
+.bullets {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 24px;
+}
+
+.bullets li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: var(--ink-900);
 }
 
 /* ── Cards ── */

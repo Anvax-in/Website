@@ -14,17 +14,17 @@ const ogImageUrl = `https://www.anvax.in/api/og?title=${encodeURIComponent('The 
 
 export const metadata: Metadata = {
   title: 'Anvax: the context layer for business AI',
-  description: "The AI workspace for enterprises that cannot put data into ChatGPT or Copilot. Model-agnostic, with a full audit record.",
+  description: "Anvax connects your systems once, keeps their permissions, and gives Copilot, ChatGPT, Claude and Anvax's own Assistant and Agents the same governed context, inside an environment isolated to you.",
   openGraph: {
     title: 'Anvax: the context layer for business AI',
-    description: "The AI workspace for enterprises that cannot put data into ChatGPT or Copilot. Model-agnostic, with a full audit record.",
+    description: "Anvax connects your systems once, keeps their permissions, and gives Copilot, ChatGPT, Claude and Anvax's own Assistant and Agents the same governed context, inside an environment isolated to you.",
     url: 'https://www.anvax.in',
     images: [{ url: ogImageUrl, width: 1200, height: 630, alt: 'Anvax' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Anvax: the context layer for business AI',
-    description: "The AI workspace for enterprises that cannot put their data into ChatGPT, Glean, or Copilot. Audited and inside your perimeter.",
+    description: "Anvax connects your systems once, keeps their permissions, and gives Copilot, ChatGPT, Claude and Anvax's own Assistant and Agents the same governed context, inside an environment isolated to you.",
     images: [ogImageUrl],
   },
   alternates: { canonical: 'https://www.anvax.in', languages: { 'x-default': 'https://www.anvax.in', en: 'https://www.anvax.in' } },

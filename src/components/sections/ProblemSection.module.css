@@ -101,3 +101,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Redesign: rounded corners. */
+.cards { border-radius: 22px; overflow: hidden; }

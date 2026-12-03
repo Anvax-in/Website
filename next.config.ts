@@ -25,6 +25,17 @@ const nextConfig: NextConfig = {
       // /deployment and /trust merged into /security
       { source: '/deployment', destination: '/security', permanent: true },
       { source: '/trust', destination: '/security', permanent: true },
+      // Search retired; Chat renamed Assistant; Integrations renamed Connectors
+      { source: '/platform/search', destination: '/platform/assistant', permanent: true },
+      { source: '/platform/chat', destination: '/platform/assistant', permanent: true },
+      { source: '/integrations', destination: '/connectors', permanent: true },
+      { source: '/platform/governance', destination: '/security#governance', permanent: true },
+      { source: '/industries/accountancy-audit', destination: '/industries', permanent: true },
+      { source: '/industries/architecture-engineering-construction', destination: '/industries', permanent: true },
+      { source: '/industries/insurance-brokers-mgas', destination: '/industries/insurance', permanent: true },
+      { source: '/industries/legal-professional-services', destination: '/industries/legal', permanent: true },
+      { source: '/industries/public-sector', destination: '/industries/public-sector-government', permanent: true },
+      { source: '/industries/wealth-asset-management', destination: '/industries/financial-services', permanent: true },
     ]
   },
 }

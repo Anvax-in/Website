@@ -97,7 +97,7 @@ export default function Company() {
               </p>
               <p className={styles.visionPara}>
                 Our goal: every compliance team at every regulated enterprise, in London, Dubai,
-                Singapore, or Mumbai, has a workspace where they can search their corpus, run
+                Singapore, or Mumbai, has a workspace where they can search their own documents, run
                 their workflows, and produce audit-ready outputs, without their CISO losing sleep
                 or their examiner asking hard questions.
               </p>
