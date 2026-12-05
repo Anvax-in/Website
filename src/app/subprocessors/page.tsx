@@ -130,7 +130,7 @@ export default function SubprocessorsPage() {
               <h2 className={styles.sectionH2}>Contact</h2>
               <p className={styles.p}>To request a DPA or raise questions about this list:</p>
               <div className={styles.contactBlock}>
-                <p><strong>Anvax Technologies Private Limited</strong></p>
+                <p><strong>Anvax Inc.</strong></p>
                 <p>Email: <a href="mailto:privacy@anvax.in">privacy@anvax.in</a></p>
                 <p>Or use the <Link href="/contact">contact form</Link> and select &ldquo;Legal / DPA&rdquo;.</p>
               </div>

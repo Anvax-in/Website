@@ -52,7 +52,7 @@ export default function PrivacyPage() {
 
             <div id="overview" className={styles.section}>
               <h2 className={styles.sectionH2}>Overview</h2>
-              <p className={styles.p}>This Privacy Policy describes how Anvax Technologies Private Limited (&ldquo;Anvax&rdquo;) handles personal data when you visit our website, use our platform, or interact with us. It also explains the distinctions between data we collect as a data controller (visitor and contact data) and data our customers bring to the platform (where we act as a data processor).</p>
+              <p className={styles.p}>This Privacy Policy describes how Anvax Inc. (&ldquo;Anvax&rdquo;) handles personal data when you visit our website, use our platform, or interact with us. It also explains the distinctions between data we collect as a data controller (visitor and contact data) and data our customers bring to the platform (where we act as a data processor).</p>
               <p className={styles.p}>Anvax is committed to data minimisation. We collect what we need to operate and improve the service; we do not sell personal data to third parties.</p>
             </div>
 
@@ -152,8 +152,8 @@ export default function PrivacyPage() {
               <p className={styles.p}>For privacy enquiries, data subject rights requests, or to request a Data Processing Agreement:</p>
               <div className={styles.contactBlock}>
                 <p><strong>Data Protection Contact</strong></p>
-                <p>Anvax Technologies Private Limited</p>
-                <p>Bengaluru, Karnataka, India</p>
+                <p>Anvax Inc.</p>
+                <p>San Francisco, CA</p>
                 <p>Email: <a href="mailto:privacy@anvax.in">privacy@anvax.in</a></p>
                 <p>Or use the <Link href="/contact">contact form</Link>.</p>
               </div>

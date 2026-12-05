@@ -137,7 +137,7 @@ export default function Footer() {
         </div>
 
         <div className={styles.legal}>
-          <span>© {new Date().getFullYear()} Anvax Technologies Pvt. Ltd.</span>
+          <span>© {new Date().getFullYear()} Anvax Inc.</span>
           <span className={styles.legalLinks}>
             {legal.map(({ to, label }) => (
               <Link key={label} href={to} className={styles.legalLink}>{label}</Link>

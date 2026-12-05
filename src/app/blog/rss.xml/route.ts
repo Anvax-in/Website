@@ -14,7 +14,7 @@ export async function GET() {
     link: 'https://www.anvax.in/blog',
     language: 'en',
     favicon: 'https://www.anvax.in/favicon.svg',
-    copyright: `© ${new Date().getFullYear()} Anvax Technologies Pvt. Ltd.`,
+    copyright: `© ${new Date().getFullYear()} Anvax Inc.`,
     feedLinks: { rss2: 'https://www.anvax.in/blog/rss.xml' },
     author: { name: 'Anvax', link: 'https://www.anvax.in' },
   })

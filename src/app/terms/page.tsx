@@ -52,7 +52,7 @@ export default function TermsPage() {
 
             <div id="agreement" className={styles.section}>
               <h2 className={styles.sectionH2}>Agreement</h2>
-              <p className={styles.p}>These Terms of Service (&ldquo;Terms&rdquo;) form a binding agreement between you and Anvax Technologies Private Limited (&ldquo;Anvax&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) governing your access to and use of the Anvax platform, website, APIs, and related services (collectively, the &ldquo;Services&rdquo;).</p>
+              <p className={styles.p}>These Terms of Service (&ldquo;Terms&rdquo;) form a binding agreement between you and Anvax Inc. (&ldquo;Anvax&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) governing your access to and use of the Anvax platform, website, APIs, and related services (collectively, the &ldquo;Services&rdquo;).</p>
               <p className={styles.p}>By accessing the Services, you confirm you have read, understood, and agreed to these Terms. If you are using the Services on behalf of an organisation, you represent that you have authority to bind that organisation to these Terms.</p>
               <p className={styles.p}>Enterprise customers operating under a separately executed Master Services Agreement or Order Form: those documents govern where they conflict with these Terms.</p>
             </div>
@@ -117,7 +117,7 @@ export default function TermsPage() {
 
             <div id="governing-law" className={styles.section}>
               <h2 className={styles.sectionH2}>Governing law</h2>
-              <p className={styles.p}>These Terms are governed by the laws of India. Disputes will be subject to the exclusive jurisdiction of the courts of Bengaluru, Karnataka, India, unless your Order Form specifies otherwise for enterprise agreements with non-Indian counterparties.</p>
+              <p className={styles.p}>These Terms are governed by the laws of the State of Delaware. Disputes will be subject to the exclusive jurisdiction of the courts of Delaware, unless your Order Form specifies otherwise for enterprise agreements.</p>
               <p className={styles.p}>We will attempt to resolve disputes through good-faith negotiation before initiating formal proceedings.</p>
             </div>
 
@@ -125,8 +125,8 @@ export default function TermsPage() {
               <h2 className={styles.sectionH2}>Contact</h2>
               <p className={styles.p}>For questions about these Terms, to request a DPA, or to exercise data subject rights:</p>
               <div className={styles.contactBlock}>
-                <p><strong>Anvax Technologies Private Limited</strong></p>
-                <p>Bengaluru, Karnataka, India</p>
+                <p><strong>Anvax Inc.</strong></p>
+                <p>San Francisco, CA</p>
                 <p>Email: <a href="mailto:legal@anvax.in">legal@anvax.in</a></p>
                 <p>Or use the <Link href="/contact">contact form</Link>.</p>
               </div>
