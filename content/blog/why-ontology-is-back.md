@@ -6,7 +6,7 @@ tags: ["Enterprise AI", "AI Governance", "GenAI", "Model Risk", "Compliance"]
 draft: false
 ---
 
-![Illustration titled "Ontology waited fifty years for AI agents" showing a timeline from 1993 to 2025-26 across ontology's history, from Stanford's definition to Microsoft Fabric IQ](/assets/blog/why-ontology-is-back.webp)
+![Why Ontology Is Back graphic showing a document flowing into an ontology graph with lock icons, branching to approval and rejection outcomes](/assets/blog/why-ontology-is-back.webp)
 
 *Part 3 of 3 in a series on ontology and business AI.*
 
